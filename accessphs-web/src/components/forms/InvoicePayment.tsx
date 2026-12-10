@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { AlertCircle, Ban, CheckCircle2, Clock3, FileSearch, Lock, Receipt, WifiOff } from 'lucide-react'
-import { lookupInvoice, startPayment, type InvoiceLookup } from '@/lib/actions'
+import { emailInvoiceLinks, lookupInvoice, startPayment, type InvoiceLookup } from '@/lib/actions'
+import { parseInvoiceNumber } from '@/lib/invoice-number'
 import type { Invoice } from '@/lib/types'
 import { site } from '@/lib/site'
 import { money, shortDate as date } from '@/lib/format'
@@ -27,38 +28,63 @@ export function InvoicePayment({ initialReference = '' }: { initialReference?: s
     startLookup(async () => setResult(await lookupInvoice({ reference: initialReference })))
   }, [initialReference])
 
+  const [typed, setTyped] = useState(initialReference)
+  const parsed = parseInvoiceNumber(typed)
+  const [showEmail, setShowEmail] = useState(false)
+
   function onLookup(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const fd = new FormData(e.currentTarget)
-    const reference = String(fd.get('reference') ?? '')
     const email = String(fd.get('email') ?? '').trim()
     setLookupEmail(email)
-    startLookup(async () => setResult(await lookupInvoice({ reference, email: email || undefined })))
+    startLookup(async () => setResult(await lookupInvoice({ reference: typed, email: email || undefined })))
   }
 
   const notFound = result && !result.ok ? result : null
 
   return (
     <div className="grid gap-6">
-      <form onSubmit={onLookup} noValidate className="glass grid gap-5 rounded-[var(--radius-card)] p-6 sm:grid-cols-[1fr_1fr_auto] sm:items-start sm:p-8">
-        <Field label="Invoice number" name="reference" hint="Printed at the top of your invoice, e.g. INV-2026-0042">
-          <Input
-            name="reference"
-            defaultValue={initialReference}
-            required
-            autoCapitalize="characters"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="INV-2026-0042"
-            className="font-mono uppercase"
-          />
-        </Field>
+      <form onSubmit={onLookup} noValidate className="surface grid gap-5 p-6 sm:grid-cols-[1fr_1fr_auto] sm:items-start sm:p-8">
+        <div>
+          <Field label="Invoice number" name="reference" hint="Type it any way you like: 2026 0042 k7q2 works.">
+            <Input
+              name="reference"
+              value={typed}
+              onChange={e => setTyped(e.target.value)}
+              required
+              autoCapitalize="characters"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="INV-2026-0042-K7Q2"
+              className="font-mono uppercase"
+              aria-describedby="reference-preview"
+            />
+          </Field>
+          <p id="reference-preview" aria-live="polite" className="mt-2 min-h-5 text-sm">
+            {typed.trim() === '' ? null : parsed ? (
+              <span className="inline-flex items-center gap-1.5 font-medium text-ok">
+                <CheckCircle2 className="size-4" aria-hidden /> We’ll look up <span className="font-mono">{parsed.display}</span>
+              </span>
+            ) : (
+              <span className="text-muted">Keep going: the number ends with 4 letters or digits, like K7Q2.</span>
+            )}
+          </p>
+        </div>
         <Field label="Billing email" name="email" optional>
           <Input name="email" type="email" inputMode="email" autoComplete="email" placeholder="accounts@yourfacility.com" />
         </Field>
-        <Button type="submit" disabled={isLooking} aria-busy={isLooking} className="sm:mt-[1.85rem]">
+        <Button type="submit" disabled={isLooking || !parsed} aria-busy={isLooking} className="sm:mt-[1.85rem]">
           {isLooking ? 'Finding…' : 'Find invoice'}
         </Button>
+        <div className="sm:col-span-3">
+          {showEmail ? (
+            <EmailLinks />
+          ) : (
+            <button type="button" onClick={() => setShowEmail(true)} className="text-sm font-semibold text-ink underline underline-offset-4">
+              Don’t have the invoice number? Get your invoices by email
+            </button>
+          )}
+        </div>
       </form>
 
       <div aria-live="polite">
@@ -205,6 +231,38 @@ export function Notice({
           </a>
         ) : null}
       </div>
+    </div>
+  )
+}
+
+/** Sends the client's open invoices to their billing address. Nothing is shown on screen, so it is safe for anyone to use. */
+function EmailLinks() {
+  const [email, setEmail] = useState('')
+  const [res, setRes] = useState<{ ok: boolean; message: string } | null>(null)
+  const [pending, start] = useTransition()
+  return (
+    <div className="grid gap-3 border-t border-line pt-5 sm:grid-cols-[1fr_auto] sm:items-end">
+      <div>
+        <label htmlFor="links-email" className="mb-2 block text-sm font-semibold">
+          The email address we send your invoices to
+        </label>
+        <Input id="links-email" name="links_email" type="email" inputMode="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="accounts@yourfacility.com" />
+      </div>
+      <Button
+        type="button"
+        variant="secondary"
+        disabled={pending || !email}
+        onClick={() => start(async () => setRes(await emailInvoiceLinks(email)))}
+      >
+        {pending ? 'Sending…' : 'Email me my invoices'}
+      </Button>
+      {res ? (
+        <p role={res.ok ? 'status' : 'alert'} className={`text-sm font-medium sm:col-span-2 ${res.ok ? 'text-ok' : 'text-alert'}`}>
+          {res.message}
+        </p>
+      ) : (
+        <p className="text-sm text-muted sm:col-span-2">For your security we never show invoices here: we email a list with a pay link for each one.</p>
+      )}
     </div>
   )
 }

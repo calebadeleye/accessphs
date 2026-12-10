@@ -47,6 +47,7 @@ Route::prefix('marketing')->group(function () {
 
     Route::middleware('throttle:payments')->group(function () {
         Route::get('invoices/lookup', [Marketing\InvoiceController::class, 'lookup']);
+        Route::post('invoices/email-links', [Marketing\InvoiceController::class, 'emailLinks']);
         Route::post('invoices/{id}/actions/pay', [Marketing\InvoiceController::class, 'pay']);
         Route::get('invoices/payment-status', [Marketing\InvoiceController::class, 'paymentStatus']);
     });

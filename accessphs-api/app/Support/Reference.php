@@ -31,4 +31,27 @@ class Reference
 
         return sprintf('INV-%d-%04d-%s', $year, $next, $suffix);
     }
+
+    /**
+     * Reads an invoice number the way people type it: any case, with or without "INV", dashes or
+     * spaces, leading zeros or the year. Returns exact references to try, or a LIKE pattern when the
+     * year was left out. The random 4-character ending is always required, so numbers can't be guessed.
+     *
+     * @return array{exact: string[], like: ?string}
+     */
+    public static function parseInvoice(string $input): array
+    {
+        $s = strtoupper(trim($input));
+        $s = preg_replace('/^INV/', '', preg_replace('/[^A-Z0-9]+/', ' ', $s));
+        $s = trim($s);
+        if (! preg_match('/^(?:(\d{4})\s*)?(\d{1,4})\s*([2-9A-HJ-NP-Z]{4})$/', $s, $m) && ! preg_match('/^(?:(\d{4}))?(\d{1,4})([2-9A-HJ-NP-Z]{4})$/', str_replace(' ', '', $s), $m)) {
+            return ['exact' => [], 'like' => null];
+        }
+        [, $year, $number, $suffix] = $m;
+        $number = str_pad($number, 4, '0', STR_PAD_LEFT);
+
+        return $year !== ''
+            ? ['exact' => ["INV-{$year}-{$number}-{$suffix}"], 'like' => null]
+            : ['exact' => [], 'like' => "INV-____-{$number}-{$suffix}"];
+    }
 }

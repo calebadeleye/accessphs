@@ -59,7 +59,6 @@ class ConversationController extends Controller
             lines: ['From: '.($conversation->name ?? 'Visitor')." <{$email}>", $data['message']],
             actionText: 'Reply in back office',
             actionUrl: config('accessphs.admin_url').'/conversations/'.$conversation->id,
-            replyTo: $email,
         ));
 
         return response()->json(['data' => ['id' => $conversation->id, 'reference' => $conversation->reference]], $isNew ? 201 : 200);

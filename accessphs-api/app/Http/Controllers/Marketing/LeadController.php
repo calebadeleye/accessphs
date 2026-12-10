@@ -77,7 +77,6 @@ class LeadController extends Controller
             ],
             actionText: 'Open in back office',
             actionUrl: config('accessphs.admin_url').'/leads/'.$lead->id,
-            replyTo: $lead->email,
         ));
 
         return response()->json(['data' => ['id' => $lead->id, 'reference' => $lead->reference]], 201);

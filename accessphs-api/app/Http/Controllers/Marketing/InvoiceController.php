@@ -5,23 +5,60 @@ namespace App\Http\Controllers\Marketing;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\Payment;
+use App\Notifications\SimpleMail;
 use App\Services\PaymentReconciler;
 use App\Services\Paystack;
+use App\Support\Reference;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 /** "Make a payment": find an invoice, pay it through Paystack, then confirm the result. */
 class InvoiceController extends Controller
 {
+    /**
+     * "Don't have the number?": emails the client's billing address a list of its open invoices with
+     * pay links. The response is the same whether or not the address is known, and nothing is shown on
+     * screen, so it reveals nothing to someone who isn't the client.
+     */
+    public function emailLinks(Request $request): JsonResponse
+    {
+        $email = strtolower($request->validate(['email' => ['required', 'email:rfc', 'max:160']])['email']);
+        $invoices = Invoice::with('client')->whereHas('client', fn ($q) => $q->whereRaw('lower(billing_email) = ?', [$email]))
+            ->where('status', 'open')->orderBy('due_at')->limit(20)->get()
+            ->filter(fn (Invoice $i) => $i->isPayableOnline());
+
+        if ($invoices->isNotEmpty()) {
+            $lines = $invoices->map(fn (Invoice $i) => sprintf('%s: %s %s due %s. Pay: %s',
+                $i->reference, $i->currency, number_format($i->amountDueMinor() / 100, 2), $i->due_at->format('j M Y'),
+                config('accessphs.site_url').'/make-payment?invoice='.urlencode($i->reference)))->values()->all();
+            Notification::route('mail', $email)->notify(new SimpleMail(
+                subject: $invoices->count() === 1 ? 'Your Access PHS invoice' : "Your {$invoices->count()} open Access PHS invoices",
+                lines: ['You asked for the invoices billed to this address. Open the link next to an invoice to pay it online.', ...$lines, 'Didn’t ask for this? You can ignore this email.'],
+                replyTo: config('accessphs.inboxes.billing'),
+            ));
+        }
+
+        return response()->json(['data' => ['message' => 'If that address has open invoices, we’ve emailed the list to it. Check your inbox in a minute.']], 202);
+    }
+
     public function lookup(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'reference' => ['required', 'string', 'regex:/^[A-Za-z0-9-]{4,40}$/'],
+            'reference' => ['required', 'string', 'max:40'],
             'email' => ['nullable', 'email:rfc'],
         ]);
-        $invoice = Invoice::with('client')->where('reference', strtoupper($data['reference']))->where('status', '!=', 'draft')->first();
+        $ref = Reference::parseInvoice($data['reference']);
+        $invoice = null;
+        if ($ref['exact'] || $ref['like']) {
+            $matches = Invoice::with('client')->where('status', '!=', 'draft')
+                ->where(fn ($q) => $ref['like'] ? $q->where('reference', 'like', $ref['like']) : $q->whereIn('reference', $ref['exact']))
+                ->limit(2)->get();
+            // Without the year, two invoices could share number and ending: then ask for the full number.
+            $invoice = $matches->count() === 1 ? $matches->first() : null;
+        }
 
         // The same 404 whether the number or the email is wrong, so neither can be probed.
         if (! $invoice || (isset($data['email']) && strcasecmp($invoice->client->billing_email, $data['email']) !== 0)) {

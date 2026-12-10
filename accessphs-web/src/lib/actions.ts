@@ -3,6 +3,7 @@
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { site } from './site'
+import { parseInvoiceNumber } from './invoice-number'
 import type { FormResult, Invoice } from './types'
 
 /**
@@ -68,7 +69,12 @@ function fieldErrorsFrom(e: unknown): Record<string, string> | undefined {
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? '').trim()
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
-const isSpam = (fd: FormData) => str(fd, 'company_website') !== ''
+const isSpam = (fd: FormData) => {
+  const hit = str(fd, 'hp_field_x9') !== ''
+  // Logged so a real person caught by the trap can be noticed (their submission is otherwise dropped).
+  if (hit) console.warn('Form submission dropped by the bot trap')
+  return hit
+}
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
 const ref = (prefix: string) => `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`
 
@@ -234,23 +240,25 @@ export type InvoiceLookup =
   | { ok: false; reason: 'not_found' | 'invalid' | 'unavailable'; message: string }
 
 const mockInvoices: Record<string, Partial<Invoice>> = {
-  'INV-TEST-OPEN': { status: 'open' },
-  'INV-TEST-PAID': { status: 'paid', paidAt: '2026-11-30T10:12:00Z', amountDue: 0, receiptUrl: '#receipt' },
-  'INV-TEST-VOID': { status: 'void', amountDue: 0 },
-  'INV-TEST-EXPIRED': { status: 'expired' }
+  // Development only (no API configured). Try 2026-0001-PEN2, 2026-0002-PA2D, 2026-0003-V2D2, 2026-0004-EXP2, 2026-0009-D2WN.
+  'INV-2026-0001-PEN2': { status: 'open' },
+  'INV-2026-0002-PA2D': { status: 'paid', paidAt: '2026-11-30T10:12:00Z', amountDue: 0, receiptUrl: '#receipt' },
+  'INV-2026-0003-V2D2': { status: 'void', amountDue: 0 },
+  'INV-2026-0004-EXP2': { status: 'expired' }
 }
 
 export async function lookupInvoice(input: { reference: string; email?: string }): Promise<InvoiceLookup> {
-  const reference = input.reference.trim().toUpperCase()
-  if (!/^[A-Z0-9-]{4,40}$/.test(reference)) {
-    return { ok: false, reason: 'invalid', message: 'Invoice numbers contain only letters, numbers and dashes, like INV-2026-0042.' }
+  const parsed = parseInvoiceNumber(input.reference)
+  if (!parsed) {
+    return { ok: false, reason: 'invalid', message: 'Enter the whole invoice number, including the 4 characters at the end, like INV-2026-0042-K7Q2.' }
   }
+  const reference = parsed.full ?? input.reference.trim()
   if (input.email && !isEmail(input.email)) {
     return { ok: false, reason: 'invalid', message: 'That billing email doesn’t look right.' }
   }
   if (MOCK) {
     await wait(500)
-    if (reference === 'INV-TEST-DOWN') return { ok: false, reason: 'unavailable', message: unavailableInvoice }
+    if (reference === 'INV-2026-0009-D2WN') return { ok: false, reason: 'unavailable', message: unavailableInvoice }
     const m = mockInvoices[reference]
     if (!m) return { ok: false, reason: 'not_found', message: notFoundInvoice }
     return {
@@ -364,5 +372,20 @@ export async function setSubscription(token: string, subscribe: boolean, reason?
     return { ok: true, subscribed: r.subscribed }
   } catch (e) {
     return { ok: false, message: e instanceof ApiError && e.status < 500 ? e.message : `Something went wrong. Email ${site.email} and we'll remove you by hand.` }
+  }
+}
+
+/** "Don't have the number?": the API emails the billing address its open invoices. Same answer for any address. */
+export async function emailInvoiceLinks(email: string): Promise<{ ok: boolean; message: string }> {
+  if (!isEmail(email.trim())) return { ok: false, message: 'That email doesn’t look right.' }
+  if (MOCK) {
+    await wait(500)
+    return { ok: true, message: 'If that address has open invoices, we’ve emailed the list to it. Check your inbox in a minute.' }
+  }
+  try {
+    return { ok: true, message: (await api<{ message: string }>('/invoices/email-links', { body: { email: email.trim() } })).message }
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 429) return { ok: false, message: 'Too many requests. Please wait a minute and try again.' }
+    return { ok: false, message: unavailableInvoice }
   }
 }

@@ -118,13 +118,15 @@ export function Checkbox({ name, error, children, ...rest }: ComponentProps<'inp
 }
 
 /** Invisible to people, tempting to bots. Any value means the submission is dropped. */
+/**
+ * Bot trap: real people never see or fill it. It has no label or name that browsers or password
+ * managers associate with personal details, so autofill leaves it alone (a field called "company
+ * website" was being autofilled, which silently discarded real submissions).
+ */
 export function Honeypot() {
   return (
     <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-      <label>
-        Company website
-        <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
-      </label>
+      <input type="text" name="hp_field_x9" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
     </div>
   )
 }

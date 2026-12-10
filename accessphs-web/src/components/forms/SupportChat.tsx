@@ -155,7 +155,7 @@ export function SupportChat() {
     setAskContact(false)
     setState(s => ({ ...s, name, email }))
     const pendingMsg = [...state.messages].reverse().find(m => m.from === 'me' && m.status === 'sending')
-    if (pendingMsg && pendingText) deliver(pendingMsg.id, pendingText, { name, email }, String(fd.get('website') ?? ''))
+    if (pendingMsg && pendingText) deliver(pendingMsg.id, pendingText, { name, email }, String(fd.get('hp_field_x9') ?? ''))
     setPendingText(null)
   }
 
@@ -255,7 +255,6 @@ export function SupportChat() {
                   type="button"
                   onClick={() => {
                     setState(s => ({ ...s, topic: t }))
-                    setDraft(d => d || `${t}: `)
                     inputRef.current?.focus()
                   }}
                   className={`rounded-full border px-3 py-1.5 text-[0.82rem] font-medium transition-colors ${
@@ -274,7 +273,7 @@ export function SupportChat() {
                 <p className="text-[0.93rem] leading-relaxed">Thanks! Where should we send our reply?</p>
                 <input name="name" autoComplete="name" placeholder="Your name" aria-label="Your name" className="h-11 w-full rounded-xl border border-line px-3 text-base focus:border-ink focus:outline-none" />
                 <input name="email" type="email" inputMode="email" autoComplete="email" placeholder="Email address" aria-label="Email address" className="h-11 w-full rounded-xl border border-line px-3 text-base focus:border-ink focus:outline-none" />
-                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+                <input name="hp_field_x9" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" aria-hidden className="hidden" />
                 {contactError ? <p className="text-sm font-medium text-alert">{contactError}</p> : null}
                 <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-navy text-sm font-semibold text-white">
                   <Check className="size-4" aria-hidden /> Send my message
@@ -303,7 +302,7 @@ export function SupportChat() {
                   onSend()
                 }
               }}
-              placeholder={askContact ? 'Add your email above first' : 'Type your question…'}
+              placeholder={askContact ? 'Add your email above first' : state.topic ? `${state.topic}: tell us a little more…` : 'Type your question…'}
               className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-line bg-canvas/50 px-4 py-3 text-base focus:border-ink focus:bg-white focus:outline-none disabled:opacity-60"
             />
             <button
