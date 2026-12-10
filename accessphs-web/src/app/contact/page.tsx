@@ -8,6 +8,7 @@ import { PageHero } from '@/components/sections/Blocks'
 import { JsonLd, breadcrumbLd } from '@/components/JsonLd'
 import { SectionDecor } from '@/components/decor/SectionDecor'
 import { photos } from '@/content/photos'
+import Image from 'next/image'
 
 export const metadata: Metadata = {
   title: 'Book a demo or contact Access PHS',
@@ -25,21 +26,25 @@ export default function ContactPage({ searchParams }: PageProps<'/contact'>) {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
+      {/* The form sits in the first screen: the hero is kept short and has no large photo above it. */}
       <PageHero
-        photo={photos.supportTeam}
-        eyebrow="Book a demo"
+        eyebrow="Book a demo or get in touch"
         plain="Let’s get your facility"
         accent="live."
         lead={`Tell us about your facility and what you want to improve. We reply ${site.responseTime}, usually much sooner.`}
       />
-      <section className="container-page relative isolate mt-10 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <section id="form" className="container-page relative isolate mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <SectionDecor variant="leaf-right" />
         <Suspense fallback={<ContactForm />}>
           <FormWithInterest searchParams={searchParams} />
         </Suspense>
         <aside className="space-y-4" aria-label="Other ways to reach us">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-canvas-deep">
+            <Image src={photos.supportTeam.src} alt={photos.supportTeam.alt} fill sizes="(min-width: 1024px) 26rem, 92vw" className="object-cover object-[50%_30%]" />
+            <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">Real people reply, {site.responseTime}</span>
+          </div>
           <div id="support" className="glass scroll-mt-28 rounded-[var(--radius-card)] p-6">
-            <h2 className="text-xl font-bold">Prefer to talk?</h2>
+            <h2 className="text-xl font-normal">Prefer to talk?</h2>
             <ul className="mt-5 space-y-4 text-[0.97rem]">
               <li className="flex gap-3">
                 <Phone className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />

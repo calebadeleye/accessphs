@@ -8,6 +8,7 @@ import { productDetails } from '@/content/products'
 import { Icon, IconBadge } from '@/components/ui/Icon'
 import { StatusTag } from '@/components/ui/Heading'
 import { ButtonLink } from '@/components/ui/Button'
+import { DnaHelix } from '@/components/decor/DnaHelix'
 
 /** Glass stats strip under the hero, from the concept's "500K+ / 98% / 4.9" band. */
 export function StatStrip({ stats }: { stats: Stat[] }) {
@@ -69,13 +70,15 @@ export function Journey({ steps }: { steps: JourneyStep[] }) {
   return (
     <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {steps.map((s, i) => (
-        <li key={s.id} className="glass flex gap-4 rounded-3xl p-5 lg:flex-col lg:gap-0 lg:p-6">
-          <span className="shrink-0">
-            <IconBadge name={icons[i % icons.length]} />
-          </span>
-          <div className="lg:mt-6">
-            <p className="font-mono text-xs font-semibold text-accent">{String(i + 1).padStart(2, '0')}</p>
-            <h3 className="mt-1 text-xl font-bold">{s.title}</h3>
+        <li key={s.id} className="glass group flex gap-5 rounded-3xl p-6 transition-colors hover:border-brand-blue/30 lg:flex-col lg:gap-0 lg:p-7">
+          <div className="flex shrink-0 items-start justify-between lg:w-full">
+            <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
+            <span className="hidden opacity-60 transition-opacity group-hover:opacity-100 lg:block">
+              <Icon name={icons[i % icons.length]} className="size-5 text-accent" />
+            </span>
+          </div>
+          <div className="lg:mt-8">
+            <h3 className="text-xl font-medium">{s.title}</h3>
             <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{s.description}</p>
           </div>
         </li>
@@ -106,7 +109,7 @@ export function CtaBanner({
         <div className="relative grid items-end gap-10 lg:grid-cols-[1.25fr_0.6fr_1fr]">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/70">{eyebrow}</p>
-            <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
+            <h2 className="mt-4 text-4xl font-normal sm:text-5xl">
               {plain} <span className="text-accent-bright">{accent}</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-white/75">{body}</p>
@@ -181,9 +184,11 @@ export function PageHero({
   return (
     <section className={`container-page relative isolate pb-6 pt-12 sm:pt-20 ${photo ? 'grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0' : ''}`}>
       <SectionDecor variant="page" />
+      {!photo ? <DnaHelix className="absolute -top-6 right-0 -z-10 hidden h-[26rem] w-[22rem] opacity-80 lg:block" density={0.7} turns={2.2} /> : null}
       {photo ? (
         <div className="relative order-last mx-auto w-full max-w-md animate-rise [animation-delay:0.15s]">
           <div className="arc inset-x-0 -top-4 bottom-6" aria-hidden />
+          <DnaHelix className="absolute -inset-x-10 -inset-y-6 -z-10 h-[calc(100%+3rem)] w-[calc(100%+5rem)] opacity-70" density={0.6} turns={2.4} />
           <div className="relative mx-auto aspect-[4/3] w-[88%] overflow-hidden rounded-t-[10rem] rounded-b-3xl bg-canvas-deep shadow-float lg:aspect-[4/5]">
             <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 1024px) 26rem, 88vw" className="object-cover object-[50%_25%]" />
           </div>
@@ -191,7 +196,7 @@ export function PageHero({
       ) : null}
       <div className="max-w-3xl animate-rise">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 text-[2.6rem] font-extrabold sm:text-6xl">
+        <h1 className="mt-5 text-[2.6rem] font-light sm:text-6xl">
           {plain} {accent ? <span className="accent-word">{accent}</span> : null}
         </h1>
         {lead ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{lead}</p> : null}

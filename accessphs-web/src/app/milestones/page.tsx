@@ -36,7 +36,7 @@ export default async function MilestonesPage() {
                 </span>
                 <div className={`glass flex-1 rounded-[var(--radius-card)] p-6 sm:p-8 ${future ? 'opacity-80' : ''}`}>
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{future ? 'Next' : m.year === thisYear ? 'Now' : 'Done'}</p>
-                  <h2 className="mt-2 text-2xl font-bold sm:text-3xl">{m.heading}</h2>
+                  <h2 className="mt-2 text-2xl font-normal sm:text-3xl">{m.heading}</h2>
                   <p className="mt-2 text-lg leading-relaxed text-muted">{m.body}</p>
                 </div>
               </li>

@@ -13,7 +13,7 @@ export function AccentHeading({
   className?: string
 }) {
   return (
-    <Tag className={`font-bold ${className}`}>
+    <Tag className={`font-normal ${className}`}>
       {plain}
       {accent ? (
         <>

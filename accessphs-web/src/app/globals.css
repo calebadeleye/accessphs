@@ -3,7 +3,8 @@
 /*
   Access PHS design system
   - One refined light theme (the audit asked to drop the weak dark theme until it can be designed properly).
-  - Soft mineral canvas, frosted-glass surfaces, near-black ink, one olive accent taken from the brand mark.
+  - Clean clinical white, thin-bordered rounded cards, light large headlines, navy and gold, with a
+    3D particle DNA helix as the signature visual (components/decor/DnaHelix).
 */
 @theme {
   --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
@@ -14,13 +15,13 @@
   --color-brand-blue-deep: #071236;
   --color-brand-gold: #eacd12; /* Innovation Gold */
 
-  --color-canvas: #edeff4;
-  --color-canvas-deep: #e2e6ef;
+  --color-canvas: #ffffff;
+  --color-canvas-deep: #eef0f6;
   --color-surface: #f8f9fc;
   --color-ink: #10152b; /* near-black with a blue cast, for body text */
   --color-ink-soft: #2b3554;
   --color-muted: #5b6480;
-  --color-line: #d6dbe6;
+  --color-line: #e3e6ee;
 
   /* "accent" = brand blue for text and icons on light surfaces (13:1 on canvas) */
   --color-accent: #0d1e66;
@@ -122,11 +123,9 @@
   body {
     background-color: var(--color-canvas);
     background-image:
-      radial-gradient(60rem 40rem at 85% -10%, rgb(255 255 255 / 0.95), transparent 60%),
-      radial-gradient(50rem 36rem at -10% 30%, rgb(255 255 255 / 0.7), transparent 60%),
-      radial-gradient(40rem 30rem at 100% 70%, rgb(234 205 18 / 0.1), transparent 60%),
-      radial-gradient(46rem 34rem at 0% 100%, rgb(13 30 102 / 0.06), transparent 60%);
-    background-attachment: fixed;
+      radial-gradient(50rem 34rem at 92% -6%, rgb(13 30 102 / 0.06), transparent 62%),
+      radial-gradient(36rem 26rem at 70% 8%, rgb(234 205 18 / 0.07), transparent 60%);
+    background-repeat: no-repeat;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
@@ -137,8 +136,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    color: var(--color-brand-blue-deep);
     text-wrap: balance;
   }
   p {
@@ -167,16 +167,15 @@
 
 @layer components {
   /* Frosted glass card, the core surface of the concept */
+  /* Clean clinical card: white, hairline border, soft depth (the class name is kept from the first design). */
   .glass {
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.42));
-    border: 1px solid rgb(255 255 255 / 0.85);
-    box-shadow: var(--shadow-glass);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgb(255 255 255 / 0.92);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 1px 2px rgb(13 30 102 / 0.04), 0 18px 40px -30px rgb(13 30 102 / 0.25);
   }
   .glass-strong {
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.7));
-    border: 1px solid rgb(255 255 255 / 0.95);
+    background: rgb(255 255 255 / 0.86);
+    border: 1px solid var(--color-line);
     box-shadow: var(--shadow-float);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -196,23 +195,40 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-ink-soft);
   }
   .eyebrow::before {
     content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--color-accent-bright);
-    box-shadow: 0 0 0 3px rgb(234 205 18 / 0.28);
+    width: 1.6rem;
+    height: 1px;
+    background: var(--color-brand-gold);
+  }
+  /* Large light index numbers on numbered cards ("01"), from the reference. */
+  .card-index {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-brand-blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .card-index::after {
+    content: "";
+    display: block;
+    width: 1.4rem;
+    height: 2px;
+    margin-top: 0.9rem;
+    background: var(--color-brand-gold);
   }
   /* Highlighted headline words: brand blue with an Innovation Gold underline bar */
   .accent-word {
     color: var(--color-brand-blue);
+    font-weight: 500;
     background-image: linear-gradient(var(--color-brand-gold), var(--color-brand-gold));
     background-repeat: no-repeat;
     background-size: 100% 0.14em;
@@ -290,11 +306,9 @@
       animation: motif-failsafe-draw 1.4s ease 4s forwards;
     }
   }
-  /* Phones: blurred leaves can end up behind copy, so they sit back further (still visible, never muddy). */
-  @media (max-width: 639px) {
-    .motif[data-leaf] {
-      opacity: calc(var(--motif-o) * 0.6);
-    }
+  /* The clinical redesign drops the foliage; the medical line art (cross, heartbeat, DNA, capsule) stays. */
+  .motif[data-leaf] {
+    display: none;
   }
   @keyframes motif-failsafe {
     to {

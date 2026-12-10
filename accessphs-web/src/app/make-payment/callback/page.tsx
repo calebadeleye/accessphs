@@ -22,7 +22,7 @@ async function Result({ searchParams }: { searchParams: PageProps<'/make-payment
     return (
       <div className="glass-strong rounded-[var(--radius-card)] p-8 sm:p-10">
         <CheckCircle2 className="size-12 text-ok" aria-hidden />
-        <h1 className="mt-5 text-4xl font-extrabold">Payment received. Thank you.</h1>
+        <h1 className="mt-5 text-4xl font-light">Payment received. Thank you.</h1>
         <p className="mt-3 text-lg text-muted">We’ve emailed your receipt. Keep it for your records.</p>
         <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-line/60 sm:grid-cols-3">
           {[
@@ -49,7 +49,7 @@ async function Result({ searchParams }: { searchParams: PageProps<'/make-payment
   return (
     <div className="glass-strong rounded-[var(--radius-card)] p-8 sm:p-10">
       <Icon className={`size-12 ${failed ? 'text-alert' : 'text-warn'}`} aria-hidden />
-      <h1 className="mt-5 text-4xl font-extrabold">
+      <h1 className="mt-5 text-4xl font-light">
         {pending ? 'Your payment is processing' : failed ? 'The payment didn’t go through' : 'We couldn’t confirm this payment yet'}
       </h1>
       <p className="mt-3 text-lg text-muted">

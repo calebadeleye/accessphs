@@ -59,9 +59,9 @@ export default async function JobPage({ params }: PageProps<'/careers/[slug]'>) 
               <span className="flex items-center gap-1.5"><MapPin className="size-4" aria-hidden />{job.location}</span>
               <span>{job.type}</span>
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">{job.role}</h1>
+            <h1 className="mt-3 text-4xl font-light sm:text-5xl">{job.role}</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted">{job.description}</p>
-            <h2 className="mt-10 font-sans text-sm font-bold uppercase tracking-[0.14em] text-muted">What you’ll bring</h2>
+            <h2 className="mt-10 font-sans text-sm font-normal uppercase tracking-[0.14em] text-muted">What you’ll bring</h2>
             <ul className="mt-4 space-y-3">
               {job.requirements.map(r => (
                 <li key={r} className="flex items-center gap-3 font-medium">
@@ -72,7 +72,7 @@ export default async function JobPage({ params }: PageProps<'/careers/[slug]'>) 
             </ul>
           </div>
           <div>
-            <h2 className="mb-5 text-2xl font-bold">Apply for this role</h2>
+            <h2 className="mb-5 text-2xl font-normal">Apply for this role</h2>
             <JobApplyForm jobId={job.id} role={job.role} />
           </div>
         </div>

@@ -43,7 +43,7 @@ export default async function CareersPage() {
                       <span className="flex items-center gap-1.5"><MapPin className="size-4" aria-hidden />{j.location}</span>
                       <span>{j.type}</span>
                     </p>
-                    <h2 className="mt-2 text-2xl font-bold">
+                    <h2 className="mt-2 text-2xl font-normal">
                       <Link href={`/careers/${j.id}`} className="after:absolute after:inset-0 after:rounded-[var(--radius-card)]">{j.role}</Link>
                     </h2>
                     <p className="mt-2 max-w-2xl text-muted">{j.description}</p>

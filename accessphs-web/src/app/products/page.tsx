@@ -38,7 +38,7 @@ export default async function ProductsPage() {
 
       <section className="container-page relative isolate mt-24" aria-labelledby="compare-heading">
         <SectionDecor variant="pulse" />
-        <h2 id="compare-heading" className="text-3xl font-bold sm:text-4xl">
+        <h2 id="compare-heading" className="text-3xl font-normal sm:text-4xl">
           Which product <span className="accent-word">is right for you?</span>
         </h2>
         <div className="mt-8 overflow-x-auto rounded-[var(--radius-card)] border border-white/80 bg-white/50">

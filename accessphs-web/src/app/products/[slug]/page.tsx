@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
               <span className="text-sm text-muted">{product.category} · {product.deployment}</span>
             </div>
             <p className="mt-6 font-display text-xl font-bold text-muted">{product.name}</p>
-            <h1 className="mt-2 text-[2.6rem] font-extrabold sm:text-6xl">
+            <h1 className="mt-2 text-[2.6rem] font-light sm:text-6xl">
               {d?.headline[0] ?? product.name} {d ? <span className="accent-word">{d.headline[1]}</span> : null}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{d?.summary ?? product.description}</p>
@@ -113,7 +113,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
           <section className="container-page relative isolate mt-24" aria-labelledby="problem-heading">
             <SectionDecor variant="leaf-right" />
             <div className="glass grid gap-8 rounded-[2rem] p-7 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
-              <h2 id="problem-heading" className="text-3xl font-bold sm:text-4xl">
+              <h2 id="problem-heading" className="text-3xl font-normal sm:text-4xl">
                 The problem <span className="accent-word">it solves</span>
               </h2>
               <div>
@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
 
           <section className="container-page relative isolate mt-24" aria-labelledby="cap-heading">
             <SectionDecor variant="lab" />
-            <h2 id="cap-heading" className="max-w-2xl text-[2.15rem] font-bold sm:text-5xl">
+            <h2 id="cap-heading" className="max-w-2xl text-[2.15rem] font-normal sm:text-5xl">
               What {product.name} <span className="accent-word">does</span>
             </h2>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -151,7 +151,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
           <section className="container-page relative isolate mt-24" aria-labelledby="pfaq-heading">
             <SectionDecor variant="care" />
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.5fr]">
-              <h2 id="pfaq-heading" className="text-[2.15rem] font-bold sm:text-5xl">
+              <h2 id="pfaq-heading" className="text-[2.15rem] font-normal sm:text-5xl">
                 {product.name} <span className="accent-word">FAQs</span>
               </h2>
               <Faq faqs={d.faqs} />
@@ -162,7 +162,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
 
       <section className="container-page relative isolate mt-24" aria-labelledby="more-heading">
         <SectionDecor variant="leaf-left" />
-        <h2 id="more-heading" className="text-3xl font-bold">More from the suite</h2>
+        <h2 id="more-heading" className="text-3xl font-normal">More from the suite</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {others.map(p => (
             <li key={p.id}>

@@ -20,7 +20,7 @@ export default async function ResourcesPage() {
           {items.map(r => (
             <li key={r.id} className="glass flex flex-col rounded-[var(--radius-card)] p-7">
               <p className="flex items-center gap-2 text-sm font-semibold text-accent"><FileText className="size-4" aria-hidden />{r.type}</p>
-              <h2 className="mt-3 text-2xl font-bold">{r.title}</h2>
+              <h2 className="mt-3 text-2xl font-normal">{r.title}</h2>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{r.summary}</p>
               <div className="mt-6">
                 {r.access === 'OPEN' && r.fileUrl ? (

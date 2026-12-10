@@ -27,7 +27,7 @@ export default function UnsubscribePage({ searchParams }: PageProps<'/unsubscrib
   return (
     <section className="container-page max-w-2xl py-20 sm:py-28">
       <p className="eyebrow">Email preferences</p>
-      <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl">
+      <h1 className="mt-5 text-4xl font-light sm:text-5xl">
         Your inbox, <span className="accent-word">your choice.</span>
       </h1>
       <Suspense fallback={<p className="mt-6 text-lg text-muted">Loading…</p>}>

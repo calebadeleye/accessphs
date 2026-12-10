@@ -45,13 +45,13 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`relative rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors hover:text-ink ${
+                    className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] font-medium xl:px-4 transition-colors hover:text-ink ${
                       isActive(item.href) ? 'text-ink' : 'text-ink-soft/80'
                     }`}
                   >
                     {item.label}
                     {isActive(item.href) && (
-                      <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-accent-bright" aria-hidden />
+                      <span className="absolute inset-x-2.5 -bottom-0.5 h-0.5 xl:inset-x-4 rounded-full bg-accent-bright" aria-hidden />
                     )}
                   </Link>
                 </li>
@@ -62,13 +62,13 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/make-payment"
-              className="hidden rounded-full px-4 py-2 text-[0.92rem] font-medium text-ink-soft/80 hover:text-ink md:inline-flex"
+              className="hidden whitespace-nowrap rounded-full px-4 py-2 text-[0.92rem] font-medium text-ink-soft/80 hover:text-ink md:inline-flex lg:hidden xl:inline-flex"
             >
               Pay an invoice
             </Link>
             <Link
               href="/contact"
-              className="group hidden min-h-12 items-center gap-2.5 rounded-full bg-navy pl-5 pr-1.5 text-[0.92rem] font-semibold text-white transition-colors hover:bg-navy-deep sm:inline-flex"
+              className="group hidden min-h-12 items-center gap-2.5 whitespace-nowrap rounded-full bg-navy pl-5 pr-1.5 text-[0.92rem] font-semibold text-white transition-colors hover:bg-navy-deep sm:inline-flex"
             >
               Book a demo
               <span className="inline-flex size-9 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5">
@@ -97,7 +97,7 @@ export function Header() {
       >
         <nav aria-label="Mobile" className="container-page flex min-h-full flex-col pb-10 pt-4">
           <ul className="divide-y divide-line">
-            {[{ href: '/', label: 'Home' }, ...nav, { href: '/contact', label: 'Contact' }, { href: '/make-payment', label: 'Pay an invoice' }].map(item => (
+            {[{ href: '/', label: 'Home' }, ...nav, { href: '/make-payment', label: 'Pay an invoice' }].map(item => (
               <li key={item.href}>
                 <Link
                   href={item.href}

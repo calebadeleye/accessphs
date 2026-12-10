@@ -36,7 +36,7 @@ export default async function AboutPage() {
 
       <section className="container-page relative isolate mt-24" aria-labelledby="values-heading">
         <SectionDecor variant="leaf-right" />
-        <h2 id="values-heading" className="text-[2.15rem] font-bold sm:text-5xl">
+        <h2 id="values-heading" className="text-[2.15rem] font-normal sm:text-5xl">
           What we <span className="accent-word">stand for</span>
         </h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -52,7 +52,7 @@ export default async function AboutPage() {
 
       <section className="container-page relative isolate mt-24" aria-labelledby="team-heading">
         <SectionDecor variant="pulse" />
-        <h2 id="team-heading" className="text-[2.15rem] font-bold sm:text-5xl">
+        <h2 id="team-heading" className="text-[2.15rem] font-normal sm:text-5xl">
           The people <span className="accent-word">behind it</span>
         </h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -76,7 +76,7 @@ export default async function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.4fr]">
           <div>
             <p className="eyebrow">Already a client?</p>
-            <h2 id="share-heading" className="mt-4 text-3xl font-bold sm:text-4xl">
+            <h2 id="share-heading" className="mt-4 text-3xl font-normal sm:text-4xl">
               Share your <span className="accent-word">experience</span>
             </h2>
             <p className="mt-4 text-muted">Tell other facilities what changed for you. We review every story before publishing it.</p>

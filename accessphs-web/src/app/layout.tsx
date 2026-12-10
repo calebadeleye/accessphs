@@ -8,7 +8,7 @@ import { site } from '@/lib/site'
 import './globals.css'
 
 // Self-hosted at build time by next/font: no third-party font request at runtime.
-const display = Schibsted_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-schibsted' })
+const display = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-schibsted' })
 const body = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-hanken' })
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#edeff4',
+  themeColor: '#ffffff',
   colorScheme: 'light'
 }
 

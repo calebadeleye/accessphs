@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: PageProps<'/newsroom/[slug
             <span className="rounded-full bg-accent-wash px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-strong">{article.category}</span>
             <time dateTime={article.published} className="text-muted">{longDate(article.published)}</time>
           </p>
-          <h1 className="mt-5 text-4xl font-extrabold sm:text-[3.4rem]">{article.title}</h1>
+          <h1 className="mt-5 text-4xl font-light sm:text-[3.4rem]">{article.title}</h1>
           <p className="mt-5 font-medium">By {article.author}</p>
         </header>
         <div className="prose-article mt-8 max-w-2xl border-t border-line pt-4">
@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: PageProps<'/newsroom/[slug
       </article>
       {more.length ? (
         <section className="container-page mt-20" aria-labelledby="more-news">
-          <h2 id="more-news" className="text-2xl font-bold">More from the newsroom</h2>
+          <h2 id="more-news" className="text-2xl font-normal">More from the newsroom</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {more.map(n => (
               <li key={n.slug} className="glass rounded-3xl p-6">

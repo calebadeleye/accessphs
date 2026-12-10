@@ -284,7 +284,7 @@ export function Motif({ kind, tone = 'light', blur = 0, rotate = 0, opacity = 0.
   } as CSSProperties
   const anim = idle ?? defaultIdle[kind]
   return (
-    <div aria-hidden data-leaf={blur ? '' : undefined} className={`motif pointer-events-none absolute select-none ${className}`} style={style}>
+    <div aria-hidden data-leaf={kind === 'monstera' || kind === 'palm' ? '' : undefined} className={`motif pointer-events-none absolute select-none ${className}`} style={style}>
       <div className={`h-full w-full ${anim === 'none' ? '' : `motif-idle-${anim}`}`} style={{ animationDelay: `${-delay * 1.7}s` }}>
         <Shape kind={kind} tone={tone} id={id} />
       </div>

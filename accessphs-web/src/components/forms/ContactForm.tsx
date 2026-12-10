@@ -25,7 +25,7 @@ export function ContactForm({ defaultInterest = '' }: { defaultInterest?: string
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="glass rounded-[var(--radius-card)] p-7 outline-none sm:p-10">
         <CheckCircle2 className="size-10 text-ok" aria-hidden />
-        <h2 className="mt-5 text-3xl font-bold">Thanks, your enquiry is in.</h2>
+        <h2 className="mt-5 text-3xl font-normal">Thanks, your enquiry is in.</h2>
         {state.reference ? (
           <p className="mt-2 text-sm text-muted">
             Reference <span className="font-mono font-semibold text-ink">{state.reference}</span>

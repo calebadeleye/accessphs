@@ -44,9 +44,9 @@ export function InvoicePayment({ initialReference = '' }: { initialReference?: s
 
   return (
     <div className="grid gap-6">
-      <form onSubmit={onLookup} noValidate className="surface grid gap-5 p-6 sm:grid-cols-[1fr_1fr_auto] sm:items-start sm:p-8">
+      <form onSubmit={onLookup} noValidate className="surface grid gap-5 p-6 sm:grid-cols-2 sm:items-start sm:p-8 xl:grid-cols-[1.2fr_1fr_auto]">
         <div>
-          <Field label="Invoice number" name="reference" hint="Type it any way you like: 2026 0042 k7q2 works.">
+          <Field label="Invoice number" name="reference" hint="Type it any way you like, e.g. 2026 42 k7q2">
             <Input
               name="reference"
               value={typed}
@@ -62,8 +62,8 @@ export function InvoicePayment({ initialReference = '' }: { initialReference?: s
           </Field>
           <p id="reference-preview" aria-live="polite" className="mt-2 min-h-5 text-sm">
             {typed.trim() === '' ? null : parsed ? (
-              <span className="inline-flex items-center gap-1.5 font-medium text-ok">
-                <CheckCircle2 className="size-4" aria-hidden /> We’ll look up <span className="font-mono">{parsed.display}</span>
+              <span className="inline-flex flex-wrap items-center gap-x-1.5 font-medium text-ok">
+                <CheckCircle2 className="size-4" aria-hidden /> We’ll look up <span className="whitespace-nowrap font-mono">{parsed.display}</span>
               </span>
             ) : (
               <span className="text-muted">Keep going: the number ends with 4 letters or digits, like K7Q2.</span>
@@ -73,10 +73,10 @@ export function InvoicePayment({ initialReference = '' }: { initialReference?: s
         <Field label="Billing email" name="email" optional>
           <Input name="email" type="email" inputMode="email" autoComplete="email" placeholder="accounts@yourfacility.com" />
         </Field>
-        <Button type="submit" disabled={isLooking || !parsed} aria-busy={isLooking} className="sm:mt-[1.85rem]">
+        <Button type="submit" disabled={isLooking || !parsed} aria-busy={isLooking} className="sm:col-span-2 xl:col-span-1 xl:mt-[1.85rem]">
           {isLooking ? 'Finding…' : 'Find invoice'}
         </Button>
-        <div className="sm:col-span-3">
+        <div className="sm:col-span-2 xl:col-span-3">
           {showEmail ? (
             <EmailLinks />
           ) : (
@@ -121,7 +121,7 @@ function InvoiceCard({ invoice, defaultEmail }: { invoice: Invoice; defaultEmail
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line/70 p-6 sm:p-8">
         <div>
           <p className="font-mono text-sm font-semibold text-muted">{invoice.reference}</p>
-          <h2 className="mt-1 text-2xl font-bold sm:text-3xl">{invoice.clientName}</h2>
+          <h2 className="mt-1 text-2xl font-normal sm:text-3xl">{invoice.clientName}</h2>
           <p className="mt-1 text-muted">{invoice.description}</p>
         </div>
         <InvoiceBadge status={invoice.status} />
