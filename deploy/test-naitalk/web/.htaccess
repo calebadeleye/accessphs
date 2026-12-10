@@ -4,7 +4,8 @@
 #   /admin/*                                   -> back office (Next.js on 127.0.0.1:3231, pm2)
 #   everything else                            -> website (Next.js on 127.0.0.1:3131, pm2)
 Options -Indexes
-DirectoryIndex index.php
+# No directory index: otherwise Apache maps / to index.php (Laravel) before the rules below run.
+DirectoryIndex disabled
 
 <IfModule mod_headers.c>
   # A test copy of accessphs.com must never compete with the real site in search results.
@@ -14,6 +15,7 @@ DirectoryIndex index.php
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+RewriteRule ^$ http://127.0.0.1:3131/ [P,L]
 RewriteRule ^api/(marketing|admin|webhooks)(/.*)?$ index.php [L]
 RewriteRule ^up$ index.php [L]
 RewriteRule ^(storage/|stats/|\.well-known/|index\.php$) - [L]
