@@ -101,3 +101,47 @@ export type AuditEntry = {
   id: number; action: string; subject_type: string | null; subject_id: string | null
   context: Record<string, unknown> | null; ip: string | null; created_at: string; user: { id: number; name: string; email: string } | null
 }
+
+// Email marketing
+export type ContactStatus = 'subscribed' | 'unsubscribed' | 'bounced'
+export type ContactSource = 'manual' | 'import' | 'website'
+export type Contact = {
+  id: number
+  email: string
+  name: string | null
+  organisation: string | null
+  tags: string[] | null
+  status: ContactStatus
+  source: ContactSource
+  consent_at: string | null
+  consent_note: string | null
+  unsubscribed_at: string | null
+  unsubscribe_reason: string | null
+  lists: { id: number; name: string }[]
+  created_at: string
+}
+export type ContactStats = { subscribed: number; unsubscribed: number; bounced: number; tags: string[] }
+export type ContactList = { id: number; name: string; description: string | null; contacts_count?: number; subscribed_count: number }
+export type EmailTemplate = { id: number; name: string; subject: string; preheader: string | null; body: string; updated_at: string }
+export type Audience = { all: boolean; lists: number[]; tags: string[]; sources: ContactSource[] }
+export type CampaignStatus = 'draft' | 'scheduled' | 'sending' | 'sent' | 'cancelled'
+export type Campaign = {
+  id: number
+  name: string
+  subject: string | null
+  preheader: string | null
+  body?: string | null
+  audience: Audience | null
+  status: CampaignStatus
+  scheduled_at: string | null
+  started_at: string | null
+  finished_at: string | null
+  recipients_count: number
+  sent_count: number
+  failed_count: number
+  author: { id: number; name: string } | null
+  created_at: string
+  updated_at: string
+  progress?: { pending: number; sent: number; failed: number; skipped: number }
+}
+export type CampaignRecipient = { id: number; email: string; status: 'pending' | 'sent' | 'failed' | 'skipped'; error: string | null; sent_at: string | null }

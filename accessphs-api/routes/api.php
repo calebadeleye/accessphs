@@ -37,7 +37,13 @@ Route::prefix('marketing')->group(function () {
         Route::post('testimonials', [Marketing\TestimonialController::class, 'store']);
         Route::post('careers/{slug}/apply', [Marketing\ApplicationController::class, 'store']);
         Route::post('resources/{slug}/download', [Marketing\ResourceController::class, 'requestDownload']);
+        Route::get('unsubscribe/{token}', [Marketing\UnsubscribeController::class, 'show']);
+        Route::post('unsubscribe/{token}', [Marketing\UnsubscribeController::class, 'unsubscribe']);
+        Route::post('unsubscribe/{token}/resubscribe', [Marketing\UnsubscribeController::class, 'resubscribe']);
     });
+
+    // Mail providers call this directly (RFC 8058 one-click unsubscribe).
+    Route::post('unsubscribe/{token}/one-click', [Marketing\UnsubscribeController::class, 'oneClick'])->middleware('throttle:forms');
 
     Route::middleware('throttle:payments')->group(function () {
         Route::get('invoices/lookup', [Marketing\InvoiceController::class, 'lookup']);
@@ -118,6 +124,27 @@ Route::prefix('admin')->group(function () {
             Route::post('conversations/{conversation}/actions/reply', [Admin\ConversationController::class, 'reply']);
             Route::post('conversations/{conversation}/actions/close', [Admin\ConversationController::class, 'close']);
             Route::post('conversations/{conversation}/actions/assign', [Admin\ConversationController::class, 'assign']);
+        });
+
+        Route::middleware('area:campaigns')->group(function () {
+            Route::get('contacts/stats', [Admin\ContactController::class, 'stats']);
+            Route::post('contacts/import', [Admin\ContactController::class, 'import']);
+            Route::get('contacts', [Admin\ContactController::class, 'index']);
+            Route::post('contacts', [Admin\ContactController::class, 'store']);
+            Route::put('contacts/{contact}', [Admin\ContactController::class, 'update']);
+            Route::delete('contacts/{contact}', [Admin\ContactController::class, 'destroy']);
+            Route::post('contacts/{contact}/actions/unsubscribe', [Admin\ContactController::class, 'unsubscribe']);
+            Route::apiResource('contact-lists', Admin\ContactListController::class)->except('show');
+            Route::apiResource('email-templates', Admin\EmailTemplateController::class);
+
+            Route::post('campaigns/audience-count', [Admin\CampaignController::class, 'audienceCount']);
+            Route::apiResource('campaigns', Admin\CampaignController::class);
+            Route::get('campaigns/{campaign}/preview', [Admin\CampaignController::class, 'preview']);
+            Route::get('campaigns/{campaign}/recipients', [Admin\CampaignController::class, 'recipients']);
+            Route::post('campaigns/{campaign}/actions/send-test', [Admin\CampaignController::class, 'sendTest'])->middleware('throttle:6,1');
+            Route::post('campaigns/{campaign}/actions/schedule', [Admin\CampaignController::class, 'schedule']);
+            Route::post('campaigns/{campaign}/actions/cancel', [Admin\CampaignController::class, 'cancel']);
+            Route::post('campaigns/{campaign}/actions/duplicate', [Admin\CampaignController::class, 'duplicate']);
         });
 
         Route::middleware('area:hiring')->group(function () {

@@ -19,6 +19,16 @@ function navFor(me: Me): NavGroup[] {
       ]
     },
     {
+      label: 'Email marketing',
+      items: can(me, 'campaigns')
+        ? [
+            { href: '/campaigns', label: 'Campaigns', icon: 'send' as const },
+            { href: '/contacts', label: 'Contacts', icon: 'contact' as const },
+            { href: '/email-templates', label: 'Templates', icon: 'mail' as const }
+          ]
+        : []
+    },
+    {
       label: 'Website',
       items: can(me, 'content')
         ? [

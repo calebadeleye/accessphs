@@ -1,5 +1,7 @@
 <?php
 
+use App\Jobs\StartCampaign;
+use App\Models\Campaign;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Password;
@@ -17,5 +19,12 @@ Artisan::command('accessphs:create-admin {email} {name}', function (string $emai
     $this->comment('Or POST /api/admin/auth/accept-invite with token, email, password, password_confirmation.');
 })->purpose('Create the first back-office administrator');
 
+/** Starts scheduled campaigns whose time has come. */
+Artisan::command('campaigns:dispatch-due', function () {
+    Campaign::where('status', 'scheduled')->whereNull('started_at')->where('scheduled_at', '<=', now())
+        ->pluck('id')->each(fn ($id) => StartCampaign::dispatch($id));
+})->purpose('Start scheduled email campaigns that are due');
+
+Schedule::command('campaigns:dispatch-due')->everyMinute()->withoutOverlapping();
 Schedule::command('sanctum:prune-expired --hours=24')->daily();
 Schedule::command('auth:clear-resets')->hourly();

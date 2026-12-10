@@ -24,4 +24,15 @@ return [
     'resource_link_hours' => 72,
 
     'cv_max_kb' => 5120,
+
+    // Email marketing. Campaigns are sent from this address; replies go to the marketing inbox.
+    'campaigns' => [
+        'from_address' => env('CAMPAIGN_FROM_ADDRESS', env('MAIL_FROM_ADDRESS')),
+        'from_name' => env('CAMPAIGN_FROM_NAME', 'Access PHS'),
+        // Postal address in every campaign footer (required by anti-spam rules such as CAN-SPAM).
+        'postal_address' => env('COMPANY_POSTAL_ADDRESS', 'Access Providence Healthcare Systems, Victoria Island, Lagos, Nigeria'),
+        // Sending pace, so a large list doesn't trip the mail provider's limits.
+        'per_minute' => (int) env('CAMPAIGN_SEND_PER_MINUTE', 120),
+        'test_recipients_max' => 5,
+    ],
 ];

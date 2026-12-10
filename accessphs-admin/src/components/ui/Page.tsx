@@ -44,7 +44,9 @@ const statusTone: Record<string, Tone> = {
   success: 'ok', failed: 'alert', abandoned: 'neutral',
   active: 'ok', invited: 'warn', suspended: 'alert',
   published: 'ok', live: 'ok', beta: 'gold', coming_soon: 'neutral',
-  applied: 'gold', screening: 'info', interview: 'info', offer: 'info', hired: 'ok'
+  applied: 'gold', screening: 'info', interview: 'info', offer: 'info', hired: 'ok',
+  scheduled: 'info', sending: 'gold', sent: 'ok', cancelled: 'neutral', skipped: 'neutral',
+  subscribed: 'ok', unsubscribed: 'neutral', bounced: 'alert'
 }
 export function StatusBadge({ status, label }: { status: string; label?: string }) {
   return <Badge tone={statusTone[status.toLowerCase()] ?? 'neutral'}>{label ?? status.toLowerCase().replace(/_/g, ' ')}</Badge>

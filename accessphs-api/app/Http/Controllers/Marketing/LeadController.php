@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Marketing;
 
 use App\Http\Controllers\Controller;
+use App\Models\Contact;
 use App\Models\Lead;
 use App\Notifications\SimpleMail;
 use App\Support\Reference;
@@ -24,6 +25,7 @@ class LeadController extends Controller
             'facilityType' => ['nullable', 'string', 'max:80'],
             'message' => ['nullable', 'string', 'max:4000'],
             'consent' => ['accepted'],
+            'marketingOptIn' => ['nullable', 'boolean'],
             'source' => ['nullable', 'string', 'max:40'],
         ], [
             'consent.accepted' => 'We need your consent to store and reply to your enquiry.',
@@ -42,6 +44,18 @@ class LeadController extends Controller
             'consent_at' => now(),
             'ip' => $request->ip(),
         ]);
+
+        // Separate, optional consent: only people who ticked the box join the mailing list.
+        if ($request->boolean('marketingOptIn')) {
+            $contact = Contact::firstOrCreate(['email' => $lead->email], [
+                'name' => $lead->name, 'organisation' => $lead->organisation, 'source' => 'website',
+                'tags' => ['enquiry'], 'consent_at' => now(), 'consent_note' => 'Ticked “send me updates” on the website contact form',
+            ]);
+            // Someone who unsubscribed and now opts in again has given fresh consent.
+            if ($contact->status === 'unsubscribed') {
+                $contact->update(['status' => 'subscribed', 'unsubscribed_at' => null, 'consent_at' => now(), 'consent_note' => 'Opted in again on the website contact form']);
+            }
+        }
 
         Notification::route('mail', $lead->email)->notify(new SimpleMail(
             subject: "We've received your enquiry ({$lead->reference})",

@@ -25,6 +25,7 @@ export default function PrivacyPage() {
           <p><strong>Chat messages:</strong> your messages, name and email, so our team can answer you by email.</p>
           <p><strong>Job applications:</strong> your CV and the details you provide, to assess your application.</p>
           <p><strong>Invoice payments:</strong> the invoice number and billing email you enter, to find your invoice and send a receipt. Card and bank details are entered on Paystack’s checkout and never reach us.</p>
+          <p><strong>Email updates:</strong> if you ask to receive product news and event invitations, your name, organisation and email. Every email has an unsubscribe link, and we keep a record of unsubscribes so you are never emailed again.</p>
           <p><strong>Testimonials:</strong> your name, role and words, published only with your consent.</p>
           <p><strong>Website analytics:</strong> privacy-friendly, cookie-free statistics about which pages are visited, to improve the site.</p>
           <h2>Legal basis</h2>

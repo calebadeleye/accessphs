@@ -84,6 +84,8 @@ export async function submitEnquiry(_prev: FormResult | null, fd: FormData): Pro
     facilityType: str(fd, 'facilityType'),
     message: str(fd, 'message'),
     consent: fd.get('consent') === 'on',
+    // Separate and optional: only ticked boxes join the mailing list.
+    marketingOptIn: fd.get('marketing_opt_in') === 'on',
     source: 'contact_form'
   }
   const fieldErrors: Record<string, string> = {}
@@ -332,5 +334,35 @@ export async function verifyPayment(reference: string, trxref?: string): Promise
     return await api<PaymentResult>(`/invoices/payment-status?${q}`)
   } catch {
     return { status: 'unknown' }
+  }
+}
+
+// ---------------------------------------------------------------- Email unsubscribe (link in every campaign email)
+
+export type Subscription = { email: string; subscribed: boolean } | null
+
+const validToken = (t: string) => /^[A-Za-z0-9]{48}$/.test(t)
+
+export async function getSubscription(token: string): Promise<Subscription> {
+  if (!validToken(token)) return null
+  if (MOCK) return { email: 'am••••@example.com', subscribed: true }
+  try {
+    return await api<{ email: string; subscribed: boolean }>(`/unsubscribe/${token}`)
+  } catch {
+    return null
+  }
+}
+
+export async function setSubscription(token: string, subscribe: boolean, reason?: string): Promise<{ ok: boolean; subscribed?: boolean; message?: string }> {
+  if (!validToken(token)) return { ok: false, message: 'This link is not valid.' }
+  if (MOCK) {
+    await wait(400)
+    return { ok: true, subscribed: subscribe }
+  }
+  try {
+    const r = await api<{ subscribed: boolean }>(subscribe ? `/unsubscribe/${token}/resubscribe` : `/unsubscribe/${token}`, { body: subscribe ? {} : { reason: reason?.slice(0, 250) || null } })
+    return { ok: true, subscribed: r.subscribed }
+  } catch (e) {
+    return { ok: false, message: e instanceof ApiError && e.status < 500 ? e.message : `Something went wrong. Email ${site.email} and we'll remove you by hand.` }
   }
 }

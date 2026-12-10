@@ -4,13 +4,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   Boxes, Briefcase, Building2, CreditCard, FileText, History, Home, LayoutTemplate, MessagesSquare,
-  Newspaper, Quote, Receipt, ShieldCheck, Target, Users
+  Newspaper, Quote, Receipt, ShieldCheck, Target, Users, Send, Contact, Mail
 } from 'lucide-react'
 
 const icons = {
   home: Home, target: Target, chat: MessagesSquare, layout: LayoutTemplate, boxes: Boxes, news: Newspaper,
   file: FileText, quote: Quote, briefcase: Briefcase, users: Users, receipt: Receipt, building: Building2,
-  card: CreditCard, shield: ShieldCheck, history: History
+  card: CreditCard, shield: ShieldCheck, history: History, send: Send, contact: Contact, mail: Mail
 }
 
 export type NavItem = { href: string; label: string; icon: keyof typeof icons }

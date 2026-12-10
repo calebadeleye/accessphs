@@ -94,6 +94,9 @@ export function ContactForm({ defaultInterest = '' }: { defaultInterest?: string
           .
         </Checkbox>
       </div>
+      <div className="sm:col-span-2">
+        <Checkbox name="marketing_opt_in">Also send me occasional product news and event invitations by email. (Optional. Every email has an unsubscribe link.)</Checkbox>
+      </div>
       <div className="flex flex-col gap-4 sm:col-span-2">
         <FormError message={state && !state.ok ? state.message : undefined} />
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
