@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { site } from '@/lib/site'
 import { ContactForm } from '@/components/forms/ContactForm'
@@ -16,13 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' }
 }
 
-async function FormWithInterest({ searchParams }: { searchParams: PageProps<'/contact'>['searchParams'] }) {
-  const sp = await searchParams
-  const interest = typeof sp.interest === 'string' ? sp.interest : ''
-  return <ContactForm defaultInterest={interest} />
-}
-
-export default function ContactPage({ searchParams }: PageProps<'/contact'>) {
+export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
@@ -35,9 +28,7 @@ export default function ContactPage({ searchParams }: PageProps<'/contact'>) {
       />
       <section id="form" className="container-page band band-glow pt-10 sm:pt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <SectionDecor variant="leaf-right" />
-        <Suspense fallback={<ContactForm />}>
-          <FormWithInterest searchParams={searchParams} />
-        </Suspense>
+        <ContactForm />
         <aside className="space-y-4" aria-label="Other ways to reach us">
           <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-canvas-deep">
             <Image src={photos.supportTeam.src} alt={photos.supportTeam.alt} fill sizes="(min-width: 1024px) 26rem, 92vw" className="object-cover object-[50%_30%]" />

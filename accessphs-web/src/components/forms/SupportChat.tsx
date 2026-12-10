@@ -175,7 +175,7 @@ export function SupportChat() {
         onClick={() => (open ? setOpen(false) : openPanel())}
         aria-expanded={open}
         aria-controls="support-chat"
-        className={`fixed bottom-4 right-4 z-50 inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-navy font-semibold max-sm:w-14 sm:pl-4 sm:pr-5 text-white shadow-[var(--shadow-float)] transition-transform hover:-translate-y-0.5 sm:bottom-6 sm:right-6 ${
+        className={`fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-50 inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-navy font-semibold max-sm:w-14 sm:pl-4 sm:pr-5 text-white shadow-[var(--shadow-float)] transition-transform hover:-translate-y-0.5 sm:right-6 lg:bottom-6 ${
           open ? 'max-sm:hidden' : ''
         }`}
       >
@@ -189,7 +189,7 @@ export function SupportChat() {
         aria-modal="false"
         aria-label="Message the Access PHS team"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 z-50 flex h-[min(88dvh,40rem)] flex-col overflow-hidden rounded-t-[1.75rem] bg-surface shadow-[var(--shadow-float)] sm:inset-x-auto sm:bottom-24 sm:right-6 sm:w-[24rem] sm:rounded-[1.75rem]"
+        className="fixed inset-x-0 bottom-0 z-[60] flex h-[min(88dvh,40rem)] flex-col overflow-hidden rounded-t-[1.75rem] bg-surface shadow-[var(--shadow-float)] sm:inset-x-auto sm:bottom-24 sm:right-6 sm:w-[24rem] sm:rounded-[1.75rem]"
       >
         <header className="bg-navy px-5 pb-4 pt-5 text-white">
           <div className="flex items-start justify-between gap-3">

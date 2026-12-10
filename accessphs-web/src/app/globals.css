@@ -121,6 +121,7 @@
     scroll-padding-top: 6rem;
   }
   body {
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--color-canvas);
     background-image:
       radial-gradient(50rem 34rem at 92% -6%, rgb(13 30 102 / 0.06), transparent 62%),

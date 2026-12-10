@@ -3,17 +3,25 @@
 import { useEffect, useRef } from 'react'
 import { CalendarCheck2, CheckCircle2, Mail, PhoneCall } from 'lucide-react'
 import { submitEnquiry } from '@/lib/actions'
-import { site } from '@/lib/site'
+import { demoOptionFor, demoOptions, site } from '@/lib/site'
 import { Button } from '@/components/ui/Button'
 import { useFormAction } from './useFormAction'
 import { Checkbox, Field, FormError, Honeypot, Input, Select, Textarea } from './Field'
 
-const interests = ['AccessEMR Platform', 'Access Pharmacy', 'Access Billing', 'Access Telemedicine', 'Access Lab', 'The full suite', 'Something else']
 const facilityTypes = ['Hospital', 'Clinic', 'Diagnostic lab', 'Pharmacy', 'Hospital group', 'Government or NGO programme', 'Other']
 
 export function ContactForm({ defaultInterest = '' }: { defaultInterest?: string }) {
   const { state, onSubmit, formAction, pending } = useFormAction(submitEnquiry)
   const successRef = useRef<HTMLDivElement>(null)
+  const interestRef = useRef<HTMLSelectElement>(null)
+
+  // "Book a demo" links from product pages carry ?interest=<product>; pick the matching option.
+  useEffect(() => {
+    const el = interestRef.current
+    if (!el || defaultInterest || el.value) return
+    const choice = demoOptionFor(new URLSearchParams(window.location.search).get('interest') ?? '')
+    if (choice) el.value = choice
+  }, [defaultInterest])
   const fe = state && !state.ok ? state.fieldErrors ?? {} : {}
 
   useEffect(() => {
@@ -74,8 +82,8 @@ export function ContactForm({ defaultInterest = '' }: { defaultInterest?: string
       <Field label="Phone or WhatsApp" name="phone" optional>
         <Input name="phone" type="tel" inputMode="tel" autoComplete="tel" />
       </Field>
-      <Field label="I’m interested in" name="interest" error={fe.interest}>
-        <Select name="interest" placeholder="Choose a product" options={interests} defaultValue={defaultInterest} required error={fe.interest} />
+      <Field label="I’d like a demo of" name="interest" error={fe.interest}>
+        <Select ref={interestRef} name="interest" placeholder="Choose one" options={[...demoOptions]} defaultValue={demoOptionFor(defaultInterest)} required error={fe.interest} />
       </Field>
       <Field label="Type of facility" name="facilityType" optional>
         <Select name="facilityType" placeholder="Choose one" options={facilityTypes} />

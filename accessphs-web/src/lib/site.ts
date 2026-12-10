@@ -28,3 +28,25 @@ export const nav = [
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' }
 ] as const
+
+/**
+ * What people can book a demo of today. Hospital/Clinic and Laboratory are live; Pharmacy is still
+ * being built, so it is offered as early access. Keep in step with the admin app's lead form.
+ */
+export const demoOptions = [
+  'Hospital / Clinic (AccessEMR)',
+  'Laboratory (Access Lab)',
+  'Pharmacy (in development: early access)',
+  'Hospital / Clinic and Laboratory',
+  'Not sure yet'
+] as const
+
+/** Picks the demo option for a product page's "Book a demo" link (?interest=<product name>). */
+export function demoOptionFor(interest: string): string {
+  const s = interest.toLowerCase()
+  if ((demoOptions as readonly string[]).includes(interest)) return interest
+  if (s.includes('lab')) return demoOptions[1]
+  if (s.includes('pharm')) return demoOptions[2]
+  if (s.includes('emr') || s.includes('hospital') || s.includes('clinic')) return demoOptions[0]
+  return ''
+}

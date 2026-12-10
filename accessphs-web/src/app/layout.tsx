@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Hanken_Grotesk, Schibsted_Grotesk } from 'next/font/google'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { MobileTabBar } from '@/components/layout/MobileTabBar'
 import { SupportChat } from '@/components/forms/SupportChat'
 import { JsonLd, organizationLd, websiteLd } from '@/components/JsonLd'
 import { site } from '@/lib/site'
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  appleWebApp: { capable: true, title: site.name, statusBarStyle: 'black-translucent' },
+  formatDetection: { telephone: false },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -34,15 +37,18 @@ export const metadata: Metadata = {
   }
 }
 
+// Navy browser chrome and status bar (theme colour), and full-bleed under phone notches so the
+// bottom tab bar can sit inside the safe area like a native app.
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
-  colorScheme: 'light'
+  themeColor: '#0d1e66',
+  colorScheme: 'light',
+  viewportFit: 'cover'
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en-NG" className={`${display.variable} ${body.variable}`}>
-      <body className="min-h-dvh antialiased">
+      <body className="min-h-dvh antialiased max-lg:pb-[calc(4.25rem+env(safe-area-inset-bottom))]">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-white"
@@ -54,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <main id="main">{children}</main>
         <Footer />
         <SupportChat />
+        <MobileTabBar />
       </body>
     </html>
   )

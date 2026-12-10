@@ -28,7 +28,7 @@ export default async function NewLeadPage() {
           <Field name="interest" label="Interested in">
             <select className="field" required defaultValue="">
               <option value="" disabled>Choose…</option>
-              {['AccessEMR Platform', 'Access Pharmacy', 'Access Billing', 'Access Telemedicine', 'Access Lab', 'Several products', 'Not sure yet'].map(o => (
+              {['Hospital / Clinic (AccessEMR)', 'Laboratory (Access Lab)', 'Pharmacy (in development: early access)', 'Hospital / Clinic and Laboratory', 'Not sure yet'].map(o => (
                 <option key={o}>{o}</option>
               ))}
             </select>
