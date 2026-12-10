@@ -20,7 +20,7 @@ export default async function NewsroomPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Newsroom', path: '/newsroom' }])} />
       <PageHero eyebrow="Newsroom" plain="What we’re shipping," accent="and who’s live." lead="Rollouts, product releases and field notes from the team." />
-      <section className="container-page relative isolate mt-10">
+      <section className="container-page band band-glow pt-10 sm:pt-12">
         <SectionDecor variant="leaf-left" />
         {news.length === 0 ? (
           <p className="glass rounded-[var(--radius-card)] p-8 text-lg text-muted">

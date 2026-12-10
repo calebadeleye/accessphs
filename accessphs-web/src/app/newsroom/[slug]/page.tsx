@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: PageProps<'/newsroom/[slug
           ])
         ]}
       />
-      <article className="container-page pt-10 sm:pt-16">
+      <article className="container-page band band-grid pb-14 pt-10 sm:pt-16">
         <Link href="/newsroom" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-ink">
           <ArrowLeft className="size-4" aria-hidden /> All news
         </Link>
@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: PageProps<'/newsroom/[slug
         ) : null}
       </article>
       {more.length ? (
-        <section className="container-page mt-20" aria-labelledby="more-news">
+        <section className="container-page band band-mist" aria-labelledby="more-news">
           <h2 id="more-news" className="text-2xl font-normal">More from the newsroom</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {more.map(n => (

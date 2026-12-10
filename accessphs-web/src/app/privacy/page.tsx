@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero eyebrow="Privacy" plain="Your data," accent="explained plainly." lead="This notice covers the accessphs.com website. Patient data in our clinical products is governed by each facility’s agreement with us." />
-      <section className="container-page mt-8">
+      <section className="container-page band band-glow pt-10 sm:pt-12">
         <div className="prose-article glass max-w-3xl rounded-[var(--radius-card)] p-7 sm:p-10">
           <h2>Who we are</h2>
           <p>{site.legalName} (“Access PHS”), {site.address.street}, {site.address.city}, {site.address.country}, is responsible for personal data collected on this website.</p>

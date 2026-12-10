@@ -26,7 +26,7 @@ export default function MakePaymentPage({ searchParams }: PageProps<'/make-payme
         accent="your invoice."
         lead="Enter the invoice number from the invoice we emailed you. No account or password needed."
       />
-      <section className="container-page relative isolate mt-10 grid gap-8 lg:grid-cols-[1.8fr_1fr]">
+      <section className="container-page band band-glow pt-10 sm:pt-12 grid gap-8 lg:grid-cols-[1.8fr_1fr]">
         <SectionDecor variant="care" />
         <Suspense fallback={<InvoicePayment />}>
           <WithReference searchParams={searchParams} />

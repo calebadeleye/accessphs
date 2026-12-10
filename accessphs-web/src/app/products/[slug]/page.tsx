@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         ]}
       />
 
-      <section className="container-page relative isolate pt-10 sm:pt-16">
+      <section className="container-page band band-grid pb-14 pt-10 sm:pt-16">
         <SectionDecor variant="page" />
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/products" className="hover:text-ink">Products</Link> <span aria-hidden>/</span> <span className="text-ink">{product.name}</span>
@@ -110,7 +110,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
 
       {d ? (
         <>
-          <section className="container-page relative isolate mt-24" aria-labelledby="problem-heading">
+          <section className="container-page band band-mist" aria-labelledby="problem-heading">
             <SectionDecor variant="leaf-right" />
             <div className="glass grid gap-8 rounded-[2rem] p-7 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
               <h2 id="problem-heading" className="text-3xl font-normal sm:text-4xl">
@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
             </div>
           </section>
 
-          <section className="container-page relative isolate mt-24" aria-labelledby="cap-heading">
+          <section className="container-page band band-gold" aria-labelledby="cap-heading">
             <SectionDecor variant="lab" />
             <h2 id="cap-heading" className="max-w-2xl text-[2.15rem] font-normal sm:text-5xl">
               What {product.name} <span className="accent-word">does</span>
@@ -148,7 +148,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
             </p>
           </section>
 
-          <section className="container-page relative isolate mt-24" aria-labelledby="pfaq-heading">
+          <section className="container-page band band-grid" aria-labelledby="pfaq-heading">
             <SectionDecor variant="care" />
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.5fr]">
               <h2 id="pfaq-heading" className="text-[2.15rem] font-normal sm:text-5xl">
@@ -160,7 +160,7 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         </>
       ) : null}
 
-      <section className="container-page relative isolate mt-24" aria-labelledby="more-heading">
+      <section className="container-page band band-glow" aria-labelledby="more-heading">
         <SectionDecor variant="leaf-left" />
         <h2 id="more-heading" className="text-3xl font-normal">More from the suite</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

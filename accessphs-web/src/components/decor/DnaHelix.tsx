@@ -9,9 +9,9 @@ import { useEffect, useRef } from 'react'
  * - Fewer particles on phones; draws once and stays still under "reduce motion".
  * - Stops drawing while off screen or when the tab is hidden.
  */
-type Props = { className?: string; turns?: number; density?: number }
+type Props = { className?: string; turns?: number; density?: number; tone?: 'light' | 'dark' }
 
-export function DnaHelix({ className = '', turns = 2.1, density = 1 }: Props) {
+export function DnaHelix({ className = '', turns = 2.1, density = 1, tone = 'light' }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -94,24 +94,27 @@ export function DnaHelix({ className = '', turns = 2.1, density = 1 }: Props) {
         let size: number
         let alpha: number
         let color: string
+        const dark = tone === 'dark'
         if (o.kind === 0) {
           size = 0.7 + o.s * 2.1
           alpha = (0.12 + o.s * 0.68) * twinkle
-          color = o.seed > 0.8 ? '214,182,0' : o.seed > 0.4 ? '13,30,102' : '64,92,196'
+          color = dark
+            ? o.seed > 0.75 ? '246,214,40' : o.seed > 0.35 ? '255,255,255' : '150,178,255'
+            : o.seed > 0.8 ? '214,182,0' : o.seed > 0.4 ? '13,30,102' : '64,92,196'
         } else if (o.kind === 1) {
           size = 0.5 + o.s * 1.1
-          alpha = (0.06 + o.s * 0.3) * twinkle
-          color = o.seed > 0.55 ? '214,182,0' : '90,116,210'
+          alpha = (0.06 + o.s * (dark ? 0.4 : 0.3)) * twinkle
+          color = o.seed > 0.55 ? (dark ? '246,214,40' : '214,182,0') : dark ? '170,195,255' : '90,116,210'
         } else {
           size = 0.5 + o.s * 1.3
-          alpha = (0.05 + o.s * 0.28) * twinkle
-          color = o.seed > 0.6 ? '214,182,0' : '110,130,205'
+          alpha = (0.05 + o.s * (dark ? 0.4 : 0.28)) * twinkle
+          color = o.seed > 0.6 ? (dark ? '246,214,40' : '214,182,0') : dark ? '200,215,255' : '110,130,205'
         }
-        // A soft gold glow on the brightest front particles only (navy glows read as grey smudges).
-        if (o.kind === 0 && o.s > 0.8 && o.seed > 0.8) {
-          ctx.fillStyle = `rgba(234,205,18,${alpha * 0.22})`
+        // Soft glow on the brightest front particles (on light backgrounds, gold only: navy glows look grey).
+        if (o.kind === 0 && o.s > 0.78 && (dark ? o.seed > 0.35 : o.seed > 0.8)) {
+          ctx.fillStyle = `rgba(${dark ? color : '234,205,18'},${alpha * (dark ? 0.28 : 0.22)})`
           ctx.beginPath()
-          ctx.arc(o.x, o.y, size * 3.2, 0, Math.PI * 2)
+          ctx.arc(o.x, o.y, size * (small ? 2.2 : 3.2), 0, Math.PI * 2)
           ctx.fill()
         }
         ctx.fillStyle = `rgba(${color},${alpha})`
@@ -171,7 +174,7 @@ export function DnaHelix({ className = '', turns = 2.1, density = 1 }: Props) {
       ro.disconnect()
       document.removeEventListener('visibilitychange', start)
     }
-  }, [turns, density])
+  }, [turns, density, tone])
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none block ${className}`} />
 }

@@ -33,7 +33,7 @@ export default function ContactPage({ searchParams }: PageProps<'/contact'>) {
         accent="live."
         lead={`Tell us about your facility and what you want to improve. We reply ${site.responseTime}, usually much sooner.`}
       />
-      <section id="form" className="container-page relative isolate mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <section id="form" className="container-page band band-glow pt-10 sm:pt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <SectionDecor variant="leaf-right" />
         <Suspense fallback={<ContactForm />}>
           <FormWithInterest searchParams={searchParams} />

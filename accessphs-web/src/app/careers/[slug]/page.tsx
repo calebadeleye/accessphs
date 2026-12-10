@@ -48,7 +48,7 @@ export default async function JobPage({ params }: PageProps<'/careers/[slug]'>) 
           ])
         ]}
       />
-      <section className="container-page pt-10 sm:pt-16">
+      <section className="container-page band band-grid pb-14 pt-10 sm:pt-16">
         <Link href="/careers" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-ink">
           <ArrowLeft className="size-4" aria-hidden /> All roles
         </Link>

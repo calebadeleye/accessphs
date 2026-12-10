@@ -14,7 +14,7 @@ import { DnaHelix } from '@/components/decor/DnaHelix'
 export function StatStrip({ stats }: { stats: Stat[] }) {
   const icons = ['activity', 'sparkles', 'building', 'shield'] as const
   return (
-    <section aria-label="Access PHS in numbers" className="container-page">
+    <section aria-label="Access PHS in numbers" className="container-page band band-glow py-10 sm:py-14">
       <dl className="glass grid grid-cols-2 gap-y-6 rounded-[var(--radius-card)] px-5 py-6 sm:px-8 lg:grid-cols-4">
         {stats.slice(0, 4).map((s, i) => (
           <div key={s.id} className={`flex items-center gap-4 ${i > 0 ? 'lg:border-l lg:border-line/70 lg:pl-8' : ''}`}>
@@ -100,7 +100,7 @@ export function CtaBanner({
   body?: string
 }) {
   return (
-    <section className="container-page mt-24 sm:mt-32">
+    <section className="container-page band band-grid">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-12 text-white sm:px-12 sm:py-16">
         <div className="absolute -right-24 -top-24 size-[28rem] rounded-full border border-white/10" aria-hidden />
         <div className="absolute -right-8 -top-8 size-[20rem] rounded-full border border-white/10" aria-hidden />
@@ -182,9 +182,9 @@ export function PageHero({
   photo?: Photo
 }) {
   return (
-    <section className={`container-page relative isolate pb-6 pt-12 sm:pt-20 ${photo ? 'grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0' : ''}`}>
+    <section className={`container-page band band-grid pb-12 pt-12 sm:pb-16 sm:pt-20 ${photo ? 'grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0' : ''}`}>
       <SectionDecor variant="page" />
-      {!photo ? <DnaHelix className="absolute -top-6 right-0 -z-10 hidden h-[26rem] w-[22rem] opacity-80 lg:block" density={0.7} turns={2.2} /> : null}
+      {!photo ? <DnaHelix className="absolute right-0 top-4 -z-[1] hidden h-[26rem] w-[22rem] opacity-90 lg:block" density={0.7} turns={2.2} /> : null}
       {photo ? (
         <div className="relative order-last mx-auto w-full max-w-md animate-rise [animation-delay:0.15s]">
           <div className="arc inset-x-0 -top-4 bottom-6" aria-hidden />

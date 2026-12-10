@@ -335,3 +335,129 @@
     }
   }
 }
+
+/* ---------- Section backgrounds ("bands") ----------
+ * Every section sits on its own full-width background. The colour is painted by ::before, which
+ * reaches the full viewport width even though the section itself stays inside .container-page.
+ * ::after adds a fine pattern (dots or grid) that fades out at the edges.
+ */
+@layer components {
+  .band {
+    position: relative;
+    isolation: isolate;
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 640px) {
+    .band {
+      padding-block: 6.5rem;
+    }
+  }
+  .band::before,
+  .band::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .band::before {
+    z-index: -30; /* behind the decor layers (-10) */
+    background: var(--band-bg, transparent);
+  }
+  .band::after {
+    z-index: -20;
+    background: var(--band-pattern, none);
+    background-size: var(--band-pattern-size, 22px 22px);
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 30%, transparent 85%);
+  }
+  /* Misty blue with a dot grid */
+  .band-mist {
+    --band-bg: linear-gradient(180deg, #f3f5fb 0%, #eef1f9 100%);
+    --band-pattern: radial-gradient(rgb(13 30 102 / 0.09) 1px, transparent 1.2px);
+  }
+  /* White with soft gold and blue light in the corners */
+  .band-glow {
+    --band-bg:
+      radial-gradient(40rem 26rem at 100% 0%, rgb(234 205 18 / 0.13), transparent 65%),
+      radial-gradient(36rem 26rem at 0% 100%, rgb(64 92 196 / 0.09), transparent 65%), #fff;
+  }
+  /* Pale blue with fine architectural grid lines */
+  .band-grid {
+    --band-bg: linear-gradient(180deg, #f7f8fc 0%, #edf1fb 100%);
+    --band-pattern:
+      linear-gradient(rgb(13 30 102 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(13 30 102 / 0.06) 1px, transparent 1px);
+    --band-pattern-size: 56px 56px;
+  }
+  /* Warm gold wash */
+  .band-gold {
+    --band-bg:
+      radial-gradient(44rem 30rem at 15% 20%, rgb(234 205 18 / 0.16), transparent 65%),
+      radial-gradient(30rem 24rem at 95% 90%, rgb(13 30 102 / 0.06), transparent 65%), #fffdf4;
+  }
+  /* Deep navy with gold light and a faint grid (text inside should be on cards or use .on-dark) */
+  .band-navy {
+    --band-bg:
+      radial-gradient(40rem 30rem at 85% 10%, rgb(234 205 18 / 0.16), transparent 60%),
+      radial-gradient(40rem 30rem at 0% 100%, rgb(70 100 220 / 0.3), transparent 60%),
+      linear-gradient(160deg, #071236 0%, #0d1e66 60%, #13277d 100%);
+    --band-pattern:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    --band-pattern-size: 56px 56px;
+  }
+
+  /* The home hero: a rounded deep-navy panel with light, grid and the glowing helix. */
+  .hero-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 2rem;
+    background:
+      radial-gradient(34rem 30rem at 78% 48%, rgb(234 205 18 / 0.2), transparent 62%),
+      radial-gradient(40rem 32rem at 8% 0%, rgb(86 120 240 / 0.35), transparent 60%),
+      radial-gradient(30rem 24rem at 40% 110%, rgb(64 92 196 / 0.35), transparent 60%),
+      linear-gradient(150deg, #060f30 0%, #0d1e66 52%, #142a86 100%);
+    box-shadow: 0 40px 80px -40px rgb(7 18 54 / 0.6);
+  }
+  .hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 75% at 60% 45%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 60% 45%, #000 20%, transparent 80%);
+  }
+  @media (min-width: 640px) {
+    .hero-panel {
+      border-radius: 2.75rem;
+    }
+  }
+
+  /* Text on dark backgrounds */
+  .on-dark {
+    color: #fff;
+  }
+  .on-dark :is(h1, h2, h3) {
+    color: #fff;
+  }
+  .on-dark .eyebrow {
+    color: rgb(255 255 255 / 0.75);
+  }
+  .on-dark .accent-word {
+    color: var(--color-brand-gold);
+    background-image: linear-gradient(rgb(234 205 18 / 0.45), rgb(234 205 18 / 0.45));
+  }
+}
+
+/* Pages that don't end on a band keep breathing room above the footer. */
+#main > :last-child:not(.band) {
+  margin-bottom: 6rem;
+}

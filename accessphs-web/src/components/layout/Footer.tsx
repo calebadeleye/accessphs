@@ -40,7 +40,7 @@ export async function Footer() {
   cacheLife('days')
   const year = new Date().getFullYear()
   return (
-    <footer className="mt-24 border-t border-white/70 bg-white/40 backdrop-blur-md">
+    <footer className="border-t border-line bg-[#f3f5fb]">
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
           <Logo />

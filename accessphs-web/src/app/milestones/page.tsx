@@ -20,7 +20,7 @@ export default async function MilestonesPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Milestones', path: '/milestones' }])} />
       <PageHero eyebrow="Milestones" plain="From pilot to" accent="continental scale." lead="Where we’ve been, and where we’re going next." />
-      <section className="container-page relative isolate mt-12" aria-label="Timeline">
+      <section className="container-page band band-glow pt-10 sm:pt-12" aria-label="Timeline">
         <SectionDecor variant="pulse" />
         <ol className="relative space-y-5 before:absolute before:bottom-6 before:left-[1.65rem] before:top-6 before:w-px before:bg-gradient-to-b before:from-accent-bright before:to-line sm:before:left-[2.15rem]">
           {items.map(m => {

@@ -25,7 +25,7 @@ export default async function ProductsPage() {
         accent="your facility."
         lead="Clinical, operational and financial modules that share one patient record. Start with one, add the rest when you’re ready."
       />
-      <section className="container-page relative isolate mt-10" aria-label="All products">
+      <section className="container-page band band-glow pt-10 sm:pt-12" aria-label="All products">
         <SectionDecor variant="lab" />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products.map(p => (
@@ -36,7 +36,7 @@ export default async function ProductsPage() {
         </ul>
       </section>
 
-      <section className="container-page relative isolate mt-24" aria-labelledby="compare-heading">
+      <section className="container-page band band-mist" aria-labelledby="compare-heading">
         <SectionDecor variant="pulse" />
         <h2 id="compare-heading" className="text-3xl font-normal sm:text-4xl">
           Which product <span className="accent-word">is right for you?</span>

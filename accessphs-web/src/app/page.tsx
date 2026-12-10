@@ -44,7 +44,7 @@ export default async function HomePage() {
       <StatStrip stats={stats} />
 
       {/* Products */}
-      <section className="container-page relative isolate mt-24 sm:mt-32" id="products" aria-labelledby="products-heading">
+      <section className="container-page band band-mist" id="products" aria-labelledby="products-heading">
         <SectionDecor variant="leaf-left" />
         <div className="grid gap-10 lg:grid-cols-[0.85fr_2fr] lg:gap-12 [&>*]:min-w-0">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -70,7 +70,7 @@ export default async function HomePage() {
       </section>
 
       {/* Closed loop: orders reach lab and pharmacy */}
-      <section className="container-page relative isolate mt-24 sm:mt-36" id="care" aria-labelledby="loop-heading">
+      <section className="container-page band band-glow" id="care" aria-labelledby="loop-heading">
         <SectionDecor variant="lab" />
         <div className="grid items-center gap-14 lg:grid-cols-2 [&>*]:min-w-0">
           <div className="relative order-2 lg:order-1">
@@ -117,7 +117,7 @@ export default async function HomePage() {
       </section>
 
       {/* Clinical journey */}
-      <section className="container-page relative isolate mt-24 sm:mt-36" id="journey" aria-labelledby="journey-heading">
+      <section className="container-page band band-grid" id="journey" aria-labelledby="journey-heading">
         <SectionDecor variant="pulse" />
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -132,7 +132,7 @@ export default async function HomePage() {
       </section>
 
       {/* People: the care team the platform is built for */}
-      <section className="container-page relative isolate mt-24 sm:mt-36" id="team" aria-labelledby="people-heading">
+      <section className="container-page band band-gold" id="team" aria-labelledby="people-heading">
         <SectionDecor variant="care" />
         <div className="max-w-2xl">
           <p className="eyebrow">Built for the whole team</p>
@@ -147,7 +147,7 @@ export default async function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="container-page relative isolate mt-24 sm:mt-36" id="stories" aria-labelledby="stories-heading">
+      <section className="container-page band band-mist" id="stories" aria-labelledby="stories-heading">
         <SectionDecor variant="leaf-right" />
         <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.4fr]">
           <div>
@@ -165,7 +165,7 @@ export default async function HomePage() {
       </section>
 
       {/* Trust: only what the platform verifiably does today (audit §9) */}
-      <section className="container-page relative isolate mt-24 sm:mt-36" id="security" aria-labelledby="trust-heading">
+      <section className="container-page band band-navy" id="security" aria-labelledby="trust-heading">
         <SectionDecor variant="care" />
         <div className="grid gap-10 rounded-[2rem] border border-line bg-white p-7 sm:p-12 lg:grid-cols-[1fr_1.7fr]">
           <div>
@@ -199,7 +199,7 @@ export default async function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="container-page relative isolate mt-24 sm:mt-36" id="faq" aria-labelledby="faq-heading">
+      <section className="container-page band band-glow" id="faq" aria-labelledby="faq-heading">
         <SectionDecor variant="leaf-left" />
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.5fr]">
           <div>

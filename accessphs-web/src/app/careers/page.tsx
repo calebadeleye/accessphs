@@ -26,7 +26,7 @@ export default async function CareersPage() {
         accent="hospitals rely on."
         lead="We’re a small team shipping clinical software used in real hospitals. Apply directly: no recruiters in the loop, and a reply to every applicant."
       />
-      <section className="container-page relative isolate mt-10" aria-label="Open roles">
+      <section className="container-page band band-glow pt-10 sm:pt-12" aria-label="Open roles">
         <SectionDecor variant="care" />
         {jobs.length === 0 ? (
           <p className="glass rounded-[var(--radius-card)] p-8 text-lg text-muted">

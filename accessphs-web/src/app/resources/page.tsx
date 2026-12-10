@@ -15,7 +15,7 @@ export default async function ResourcesPage() {
   return (
     <>
       <PageHero eyebrow="Resources" plain="Guides for" accent="better decisions." lead="Practical guides and case studies for facility leaders planning a digital rollout." />
-      <section className="container-page mt-10">
+      <section className="container-page band band-glow pt-10 sm:pt-12">
         <ul className="grid gap-4 md:grid-cols-2">
           {items.map(r => (
             <li key={r.id} className="glass flex flex-col rounded-[var(--radius-card)] p-7">

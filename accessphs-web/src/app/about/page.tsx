@@ -34,7 +34,7 @@ export default async function AboutPage() {
         <StatStrip stats={stats} />
       </div>
 
-      <section className="container-page relative isolate mt-24" aria-labelledby="values-heading">
+      <section className="container-page band band-mist" aria-labelledby="values-heading">
         <SectionDecor variant="leaf-right" />
         <h2 id="values-heading" className="text-[2.15rem] font-normal sm:text-5xl">
           What we <span className="accent-word">stand for</span>
@@ -50,7 +50,7 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section className="container-page relative isolate mt-24" aria-labelledby="team-heading">
+      <section className="container-page band band-gold" aria-labelledby="team-heading">
         <SectionDecor variant="pulse" />
         <h2 id="team-heading" className="text-[2.15rem] font-normal sm:text-5xl">
           The people <span className="accent-word">behind it</span>
@@ -71,7 +71,7 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section id="share" className="container-page relative isolate mt-24 scroll-mt-28" aria-labelledby="share-heading">
+      <section id="share" className="container-page band band-grid scroll-mt-28" aria-labelledby="share-heading">
         <SectionDecor variant="care" />
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.4fr]">
           <div>
