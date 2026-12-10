@@ -19,26 +19,6 @@
     "videoUrl": null
   },
   {
-    "id": "access-pharmacy",
-    "chip": "PH",
-    "name": "Access Pharmacy",
-    "category": "Operational",
-    "categorySlug": "operational",
-    "deployment": "Cloud",
-    "price": "Contact sales",
-    "status": "coming_soon",
-    "description": "A pharmacy management module tightly coupled to clinical orders and stock. In development: book a demo for early access.",
-    "features": [
-      "Stock-level alerts",
-      "Batch tracking",
-      "Expiry management"
-    ],
-    "logoUrl": null,
-    "bannerUrl": null,
-    "screenshots": [],
-    "videoUrl": null
-  },
-  {
     "id": "access-lab",
     "chip": "LB",
     "name": "Access Lab",
@@ -52,6 +32,26 @@
       "Barcode chain of custody",
       "Reference range validation",
       "Critical value alerts"
+    ],
+    "logoUrl": null,
+    "bannerUrl": null,
+    "screenshots": [],
+    "videoUrl": null
+  },
+  {
+    "id": "access-pharmacy",
+    "chip": "PH",
+    "name": "Access Pharmacy",
+    "category": "Operational",
+    "categorySlug": "operational",
+    "deployment": "Cloud",
+    "price": "Contact sales",
+    "status": "coming_soon",
+    "description": "A pharmacy management module tightly coupled to clinical orders and stock. In development: book a demo for early access.",
+    "features": [
+      "Stock-level alerts",
+      "Batch tracking",
+      "Expiry management"
     ],
     "logoUrl": null,
     "bannerUrl": null,
