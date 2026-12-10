@@ -7,6 +7,7 @@ import { Details, NoAccess, PageHeader, Section, StatusBadge } from '@/component
 import { ActionButton } from '@/components/ui/Action'
 import type { Application, One } from '@/lib/types'
 import { advanceStage, rejectApplication, scheduleInterview } from '../actions'
+import { withBase } from '@/lib/paths'
 
 export const metadata: Metadata = { title: 'Application' }
 
@@ -105,7 +106,7 @@ export default async function ApplicationPage({ params }: PageProps<'/applicatio
           <Section
             title="Applicant"
             actions={
-              <a className="btn btn-secondary btn-sm" href={`/applications/${a.id}/cv`}>
+              <a className="btn btn-secondary btn-sm" href={withBase(`/applications/${a.id}/cv`)}>
                 <Download className="size-4" aria-hidden /> CV
               </a>
             }

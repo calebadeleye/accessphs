@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Search } from 'lucide-react'
+import { withBase } from '@/lib/paths'
 
 type Params = Record<string, string | string[] | undefined>
 
@@ -50,7 +51,7 @@ export function Toolbar({
       ) : (
         <span />
       )}
-      <form action={base} role="search" className="relative md:w-72">
+      <form action={withBase(base)} role="search" className="relative md:w-72">
         {Object.entries(params).map(([k, v]) =>
           typeof v === 'string' && v && k !== 'q' && k !== 'page' ? <input key={k} type="hidden" name={k} value={v} /> : null
         )}

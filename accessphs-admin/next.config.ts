@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  // Set when the back office shares a domain with the website, e.g. /admin (see src/lib/paths.ts).
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   poweredByHeader: false,
   experimental: {
     // CV and resource uploads pass through server actions.

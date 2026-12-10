@@ -6,6 +6,7 @@ import { ago } from '@/lib/format'
 import { Empty, NoAccess, PageHeader, Section, StatusBadge } from '@/components/ui/Page'
 import { Pagination, Toolbar } from '@/components/ui/Toolbar'
 import type { Application, Career, Paged } from '@/lib/types'
+import { withBase } from '@/lib/paths'
 
 export const metadata: Metadata = { title: 'Applications' }
 
@@ -24,7 +25,7 @@ export default async function ApplicationsPage({ searchParams }: PageProps<'/app
       <PageHeader title="Applications" description="Everyone who applied through the careers page." />
       <Section>
         <Toolbar base="/applications" params={sp} placeholder="Name, email or reference" tabs={STAGES} tabKey="stage" />
-        <form className="flex flex-wrap items-end gap-3 border-b border-line px-4 py-3" action="/applications">
+        <form className="flex flex-wrap items-end gap-3 border-b border-line px-4 py-3" action={withBase('/applications')}>
           {sp.stage ? <input type="hidden" name="stage" value={sp.stage as string} /> : null}
           {sp.q ? <input type="hidden" name="q" value={sp.q as string} /> : null}
           <div>

@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
+import { withBase } from '@/lib/paths'
 
 /** Top bar with a slide-down menu below the lg breakpoint. Closes on navigation. */
 export function MobileNav({ children, account }: { children: ReactNode; account: ReactNode }) {
@@ -15,7 +16,7 @@ export function MobileNav({ children, account }: { children: ReactNode; account:
     <div className="sticky top-0 z-40 bg-navy text-white lg:hidden">
       <div className="flex items-center justify-between px-4 py-3">
         <span className="flex items-center gap-2.5 font-display font-bold">
-          <Image src="/brand/logo-mark.png" alt="" width={28} height={28} />
+          <Image src={withBase('/brand/logo-mark.png')} alt="" width={28} height={28} />
           Back office
         </span>
         <button

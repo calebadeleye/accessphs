@@ -6,6 +6,7 @@ import { can } from '@/lib/session'
 import type { Me } from '@/lib/types'
 import { NavLinks, type NavGroup } from './NavLinks'
 import { MobileNav } from './MobileNav'
+import { withBase } from '@/lib/paths'
 
 /** Navigation, filtered to the areas the signed-in role can manage. */
 function navFor(me: Me): NavGroup[] {
@@ -98,7 +99,7 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
       </a>
       <aside className="sticky top-0 hidden h-dvh flex-col bg-navy text-white lg:flex">
         <Link href="/" className="flex items-center gap-3 px-5 py-5">
-          <Image src="/brand/logo-mark.png" alt="" width={32} height={32} />
+          <Image src={withBase('/brand/logo-mark.png')} alt="" width={32} height={32} />
           <span className="font-display font-bold leading-tight">
             Access PHS
             <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold">Back office</span>
