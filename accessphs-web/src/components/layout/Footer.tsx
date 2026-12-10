@@ -7,11 +7,9 @@ const columns = [
   {
     title: 'Products',
     links: [
-      { href: '/products/accessemr-platform', label: 'AccessEMR Platform' },
-      { href: '/products/access-pharmacy', label: 'Access Pharmacy' },
-      { href: '/products/access-billing', label: 'Access Billing' },
-      { href: '/products/access-telemedicine', label: 'Access Telemedicine' },
-      { href: '/products/access-lab', label: 'Access Lab' }
+      { href: '/products/accessemr-platform', label: 'Hospital / Clinic (AccessEMR)' },
+      { href: '/products/access-lab', label: 'Laboratory (Access Lab)' },
+      { href: '/products/access-pharmacy', label: 'Pharmacy (in development)' }
     ]
   },
   {

@@ -32,8 +32,6 @@ export const organizationLd = {
     'Electronic medical records',
     'Hospital management software',
     'Pharmacy management software',
-    'Hospital billing and HMO claims',
-    'Telemedicine',
     'Laboratory information systems'
   ],
   sameAs: [site.social.linkedin, site.social.x].filter(Boolean)

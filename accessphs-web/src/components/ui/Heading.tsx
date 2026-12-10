@@ -58,7 +58,7 @@ export function StatusTag({ status }: { status: string }) {
       : s === 'beta'
         ? 'bg-warn-wash text-warn'
         : 'bg-canvas-deep text-muted'
-  const label = s === 'live' ? 'Live' : s === 'beta' ? 'Beta' : 'Coming soon'
+  const label = s === 'live' ? 'Live' : s === 'beta' ? 'Beta' : 'In development'
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider ${style}`}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden />

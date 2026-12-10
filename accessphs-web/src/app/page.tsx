@@ -50,7 +50,7 @@ export default async function HomePage() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">The Access PHS suite</p>
             <h2 id="products-heading" className="mt-4 text-[2.15rem] font-normal sm:text-5xl">
-              Five products, <span className="accent-word">one platform.</span>
+              Hospital, clinic and lab, <span className="accent-word">one platform.</span>
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">
               Start with the module you need most. Each one works on its own and connects to the rest when you grow.

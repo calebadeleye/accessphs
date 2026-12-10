@@ -8,9 +8,9 @@ import { JsonLd, breadcrumbLd } from '@/components/JsonLd'
 import { SectionDecor } from '@/components/decor/SectionDecor'
 
 export const metadata: Metadata = {
-  title: 'Products: EMR, Pharmacy, Billing, Telemedicine and Lab software',
+  title: 'Products: hospital, clinic and laboratory software',
   description:
-    'Compare the Access PHS products: AccessEMR electronic medical records, Access Pharmacy, Access Billing for HMO claims, Access Telemedicine and Access Lab. Each runs standalone or as one connected platform.',
+    'Access PHS products: AccessEMR electronic medical records for hospitals and clinics, and Access Lab laboratory software. Access Pharmacy is in development. Each runs on its own or together.',
   alternates: { canonical: '/products' }
 }
 
@@ -21,9 +21,9 @@ export default async function ProductsPage() {
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }])} />
       <PageHero
         eyebrow="Products"
-        plain="Software for every part of"
-        accent="your facility."
-        lead="Clinical, operational and financial modules that share one patient record. Start with one, add the rest when you’re ready."
+        plain="Software for hospitals, clinics"
+        accent="and labs."
+        lead="AccessEMR runs your hospital or clinic, Access Lab runs your laboratory, and both share one patient record. Access Pharmacy is in development."
       />
       <section className="container-page band band-glow pt-10 sm:pt-12" aria-label="All products">
         <SectionDecor variant="lab" />

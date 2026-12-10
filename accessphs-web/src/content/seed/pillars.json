@@ -11,20 +11,13 @@
     "chip": "PH",
     "title": "Access Pharmacy",
     "description": "Inventory, dispensing, and patient safety in one workflow, tightly coupled to clinical orders and billing.",
-    "status": "live"
+    "status": "coming_soon"
   },
   {
-    "id": "3",
-    "chip": "BI",
-    "title": "Access Billing",
-    "description": "Every clinical event, priced and posted in real time — a billing engine that turns activity into clean, payable claims.",
-    "status": "live"
-  },
-  {
-    "id": "4",
-    "chip": "TH",
-    "title": "Access Telemedicine",
-    "description": "Connect clinicians and patients via HD video streams, remote diagnostics, and synchronized EMR prescriptions.",
+    "id": "5",
+    "chip": "LB",
+    "title": "Access Lab",
+    "description": "From sample to verified result in one traced workflow, with results returned straight to the chart.",
     "status": "live"
   }
 ]

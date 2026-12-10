@@ -34,7 +34,7 @@ export default async function Image() {
           <span>Run your whole facility</span>
           <span style={{ color: '#0d1e66', borderBottom: '8px solid #eacd12', paddingBottom: 4 }}>on one record.</span>
         </div>
-        <div style={{ display: 'flex', fontSize: 26, color: '#2b3554' }}>EMR · Pharmacy · Billing · Telemedicine · Lab</div>
+        <div style={{ display: 'flex', fontSize: 26, color: '#2b3554' }}>Hospital · Clinic · Laboratory</div>
       </div>
     ),
     size

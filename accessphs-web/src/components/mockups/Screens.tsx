@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Mic, PhoneOff, Search, Video } from 'lucide-react'
+import { AlertTriangle, Check, Search } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 /**
@@ -187,47 +187,6 @@ export function SafetyAlertCard({ className = '' }: { className?: string }) {
   )
 }
 
-export function BillingScreen() {
-  const items: [string, string][] = [
-    ['Consultation (GP)', '12,000'],
-    ['Full blood count', '8,500'],
-    ['Malaria RDT', '4,000'],
-    ['Coartem 80/480 × 6', '9,600']
-  ]
-  return (
-    <ScreenFrame url="app.accessemr.com/billing/invoices/INV-48213">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[0.68rem] font-bold uppercase tracking-wider text-muted">Invoice INV-48213</p>
-          <p className="mt-0.5 font-display text-[0.95rem] font-bold">Adaeze Okonkwo</p>
-          <p className="text-muted">HMO Gold plan · tariff applied</p>
-        </div>
-        <Pill tone="warn">Part-paid</Pill>
-      </div>
-      <ul className="mt-3 divide-y divide-line/70 rounded-xl bg-white px-3">
-        {items.map(([k, v]) => (
-          <li key={k} className="flex justify-between py-2">
-            <span>{k}</span>
-            <span className="tabular-nums">₦{v}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-        {[
-          ['Total', '₦34,100'],
-          ['HMO covers', '₦25,575'],
-          ['Patient owes', '₦8,525']
-        ].map(([k, v]) => (
-          <div key={k} className="rounded-xl bg-white px-2 py-2">
-            <p className="text-[0.64rem] text-muted">{k}</p>
-            <p className="font-display text-[0.9rem] font-bold">{v}</p>
-          </div>
-        ))}
-      </div>
-    </ScreenFrame>
-  )
-}
-
 export function LabScreen() {
   const rows: [string, string, string, 'ok' | 'warn' | 'neutral' | 'alert'][] = [
     ['LB-7781', 'Full blood count', 'Collected 09:12', 'warn'],
@@ -264,54 +223,8 @@ export function LabScreen() {
   )
 }
 
-export function TelemedicineScreen() {
-  return (
-    <ScreenFrame url="app.accessemr.com/telemedicine/visit/TV-1182">
-      <div className="grid gap-3 sm:grid-cols-[1.3fr_1fr]">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-br from-navy to-navy-deep">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="inline-flex size-16 items-center justify-center rounded-full bg-white/10 font-display text-xl font-bold text-white">
-              KO
-            </span>
-          </div>
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-black/35 px-2 py-0.5 text-[0.66rem] font-medium text-white">
-            Kemi Olatunji · 12:04
-          </span>
-          <div className="absolute bottom-2.5 right-2.5 flex size-14 items-center justify-center rounded-lg border border-white/30 bg-white/15 text-[0.66rem] text-white">
-            You
-          </div>
-          <div className="absolute bottom-2.5 left-2.5 flex gap-1.5">
-            {[Mic, Video].map((I, i) => (
-              <span key={i} className="inline-flex size-7 items-center justify-center rounded-full bg-white/20 text-white">
-                <I className="size-3.5" aria-hidden />
-              </span>
-            ))}
-            <span className="inline-flex size-7 items-center justify-center rounded-full bg-alert text-white">
-              <PhoneOff className="size-3.5" aria-hidden />
-            </span>
-          </div>
-        </div>
-        <div className="space-y-2">
-          <div className="rounded-xl bg-white p-3">
-            <p className="text-[0.68rem] font-bold uppercase tracking-wider text-muted">Visit note</p>
-            <p className="mt-1">BP review. Home readings stable. Continue amlodipine 5 mg.</p>
-          </div>
-          <div className="rounded-xl bg-white p-3">
-            <p className="text-[0.68rem] font-bold uppercase tracking-wider text-muted">Prescription</p>
-            <p className="mt-1 flex items-center justify-between gap-2">
-              Amlodipine 5 mg <Pill tone="ok">Sent</Pill>
-            </p>
-          </div>
-        </div>
-      </div>
-    </ScreenFrame>
-  )
-}
-
 export const screenFor: Record<string, () => React.JSX.Element> = {
   'accessemr-platform': EmrChartScreen,
   'access-pharmacy': PharmacyScreen,
-  'access-billing': BillingScreen,
-  'access-telemedicine': TelemedicineScreen,
   'access-lab': LabScreen
 }

@@ -62,12 +62,12 @@ export const productDetails: Record<string, ProductDetail> = {
       { icon: 'shield', title: 'Roles, permissions and audit', body: 'Every role sees only what it needs. Every change to a record is logged with who made it and when.' }
     ],
     connects:
-      'Orders written in AccessEMR go straight to Access Lab and Access Pharmacy, and every billable event posts to Access Billing. Patients can view visit summaries and prescriptions in the patient portal.',
+      'Orders written in AccessEMR go straight to Access Lab (and to Access Pharmacy once it launches), and every billable event lands on the patient’s bill. Patients can view visit summaries and prescriptions in the patient portal.',
     faqs: [
       { q: 'What is AccessEMR?', a: 'AccessEMR is an electronic medical record platform built by Access Providence Healthcare Systems (Access PHS) for hospitals, clinics, labs and pharmacies in Africa. It keeps one longitudinal record per patient across registration, consultation, orders, admission and billing.' },
       { q: 'Does AccessEMR work when the internet connection drops?', a: 'Connectivity drops are routine in many facilities, so the platform is designed to keep clinical work going through them. Ask us about the deployment option that fits your facility’s network.' },
       { q: 'Can we run AccessEMR in more than one facility?', a: 'Yes. One deployment can serve several facilities, units and departments, each with its own staff roles and permissions.' },
-      { q: 'Can we start with one module?', a: 'Yes. AccessEMR, Access Pharmacy, Access Billing, Access Telemedicine and Access Lab each ship standalone and connect when you add more.' }
+      { q: 'Can we start with one module?', a: 'Yes. AccessEMR (for hospitals and clinics) and Access Lab each run on their own and connect when you add the other. Access Pharmacy will join them when it launches.' }
     ]
   },
   'access-pharmacy': {
@@ -89,55 +89,12 @@ export const productDetails: Record<string, ProductDetail> = {
       { icon: 'wallet', title: 'Billing built in', body: 'Dispensed items post to the patient’s bill automatically, so nothing leaves the shelf unbilled.' }
     ],
     connects:
-      'In a hospital, Access Pharmacy receives prescriptions from AccessEMR and posts charges to Access Billing. A community pharmacy can run it on its own as a retail pharmacy system.',
+      'In a hospital, Access Pharmacy will receive prescriptions from AccessEMR and post charges to the patient’s bill. A community pharmacy will be able to run it on its own as a retail pharmacy system.',
     faqs: [
+      { q: 'Is Access Pharmacy available now?', a: 'Access Pharmacy is in development. Book a demo to see where it is and to join the early-access list.' },
       { q: 'Can Access Pharmacy run without AccessEMR?', a: 'Yes. Standalone pharmacies use it for stock, dispensing and sales without the clinical modules.' },
       { q: 'How are drug interactions checked?', a: 'Each prescription is checked against the patient’s current medicines, recorded allergies and pregnancy status using a curated rule set. Alerts support the prescriber’s judgement and never replace it.' },
       { q: 'Does it track batches and expiry dates?', a: 'Yes. Stock is tracked by batch with expiry dates, and items close to expiry are flagged before they are wasted.' }
-    ]
-  },
-  'access-billing': {
-    slug: 'access-billing',
-    seoTitle: 'Access Billing: Hospital Billing and HMO Claims Software',
-    icon: 'receipt',
-    headline: ['Clinical activity,', 'billed correctly.'],
-    summary:
-      'Access Billing is hospital billing software that prices every clinical event as it happens. It turns consultations, tests and medicines into accurate invoices and HMO (health insurance) claims.',
-    audience: ['Hospital finance and billing teams', 'Clinics serving HMO patients', 'Diagnostic centres'],
-    problem:
-      'Revenue leaks when services are delivered but never billed, or when claims are rejected for the wrong tariff. Access Billing prices each item against the right price list the moment it is ordered.',
-    capabilities: [
-      { icon: 'receipt', title: 'Automatic invoicing', body: 'Encounters, lab and imaging orders and dispensed medicines become invoice items without manual entry.' },
-      { icon: 'building', title: 'HMO plans and tariffs', body: 'Manage insurers, their plans and plan-specific tariffs so each patient is billed at the correct rate.' },
-      { icon: 'wallet', title: 'Payment status on orders', body: 'Track pending, part-paid and paid orders, so departments know what is cleared to proceed.' },
-      { icon: 'history', title: 'Debtors and reconciliation', body: 'See outstanding balances and reconcile payments against invoices with reports for finance.' }
-    ],
-    connects:
-      'Access Billing reads directly from AccessEMR, Access Pharmacy and Access Lab, so the bill is complete when the patient reaches the cashier.',
-    faqs: [
-      { q: 'Does Access Billing support HMO claims?', a: 'Yes. You can set up HMOs, their plans and tariffs, and bill each enrolled patient against the right plan.' },
-      { q: 'Can patients pay invoices online?', a: 'Access PHS clients can settle Access PHS invoices online on this website. Ask us about online payment options for your own patients.' }
-    ]
-  },
-  'access-telemedicine': {
-    slug: 'access-telemedicine',
-    seoTitle: 'Access Telemedicine: Video Consultations Linked to the EMR',
-    icon: 'video',
-    headline: ['Consultations that', 'reach further.'],
-    summary:
-      'Access Telemedicine connects clinicians and patients over HD video, with notes and prescriptions written straight into the same AccessEMR record used at the bedside.',
-    audience: ['Hospitals offering remote follow-up', 'Specialists consulting across sites', 'Outreach and rural programmes'],
-    problem:
-      'Travel and queues keep patients from follow-up care, and video calls on consumer apps leave nothing in the medical record. Access Telemedicine keeps the visit and the record together.',
-    capabilities: [
-      { icon: 'video', title: 'HD video consultations', body: 'Scheduled or on-demand video visits between clinicians and patients.' },
-      { icon: 'clipboard', title: 'Notes in the record', body: 'Findings and diagnoses are documented in AccessEMR during the call.' },
-      { icon: 'pill', title: 'Synchronised prescriptions', body: 'Prescriptions written during the call go to the pharmacy like any other order.' },
-      { icon: 'calendar', title: 'Booking and reminders', body: 'Appointments are booked against clinician schedules.' }
-    ],
-    connects: 'Telemedicine visits use the same patient record, pharmacy queue and billing as in-person visits.',
-    faqs: [
-      { q: 'Do patients need to install an app?', a: 'Talk to us about the patient joining options available for your facility.' }
     ]
   },
   'access-lab': {
@@ -157,9 +114,9 @@ export const productDetails: Record<string, ProductDetail> = {
       { icon: 'boxes', title: 'Panels and templates', body: 'Build test panels and result templates for your lab’s menu.' },
       { icon: 'file', title: 'Result delivery', body: 'Completed results return to the clinician’s chart and can be sent to the patient.' }
     ],
-    connects: 'Lab orders come straight from AccessEMR consultations, and each test is billed through Access Billing.',
+    connects: 'Lab orders come straight from AccessEMR consultations, results go back to the chart, and each test lands on the patient’s bill.',
     faqs: [
-      { q: 'Is Access Lab available now?', a: 'Access Lab is in beta with selected facilities. Book a demo to join the programme.' },
+      { q: 'Is Access Lab available now?', a: 'Yes. Book a demo to see it running on your lab’s test menu.' },
       { q: 'Can a standalone lab use Access Lab?', a: 'Yes. Diagnostic labs can run the laboratory module without the full hospital suite.' }
     ]
   }
@@ -168,7 +125,7 @@ export const productDetails: Record<string, ProductDetail> = {
 export const generalFaqs = [
   {
     q: 'What does Access PHS do?',
-    a: 'Access Providence Healthcare Systems (Access PHS) builds digital health infrastructure for African healthcare: an electronic medical record (AccessEMR), pharmacy management (Access Pharmacy), hospital billing (Access Billing), telemedicine (Access Telemedicine) and laboratory software (Access Lab).'
+    a: 'Access Providence Healthcare Systems (Access PHS) builds digital health infrastructure for African healthcare: an electronic medical record for hospitals and clinics (AccessEMR) and laboratory software (Access Lab). Pharmacy management software (Access Pharmacy) is in development.'
   },
   {
     q: 'Who is Access PHS for?',

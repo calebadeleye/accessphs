@@ -5,7 +5,7 @@ export const site = {
   fullName: 'Access Providence Healthcare Systems (Access PHS)',
   tagline: 'Digital Health Infrastructure for African Healthcare',
   description:
-    'Access Providence Healthcare Systems (Access PHS) builds AccessEMR, Access Pharmacy, Access Billing, Access Telemedicine and Access Lab: one connected platform for hospitals, clinics, labs and pharmacies across Africa.',
+    'Access Providence Healthcare Systems (Access PHS) builds AccessEMR for hospitals and clinics and Access Lab for laboratories: one connected platform for healthcare across Africa, with Access Pharmacy in development.',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://accessphs.com').replace(/\/$/, ''),
   email: 'sales@accessphs.com',
   phone: '+234 706 846 8368',
