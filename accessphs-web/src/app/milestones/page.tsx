@@ -7,7 +7,7 @@ import { SectionDecor } from '@/components/decor/SectionDecor'
 
 export const metadata: Metadata = {
   title: 'Milestones: from pilot to continental scale',
-  description: 'The Access PHS story so far: pilot deployments in South West Nigeria, integrated pharmacy and billing, expansion to 50+ facilities, and the road ahead.',
+  description: 'The Access PHS story so far: from pilot deployments in South West Nigeria to 50+ facilities, and the road ahead.',
   alternates: { canonical: '/milestones' }
 }
 

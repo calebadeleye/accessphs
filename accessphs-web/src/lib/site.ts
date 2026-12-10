@@ -5,7 +5,7 @@ export const site = {
   fullName: 'Access Providence Healthcare Systems (Access PHS)',
   tagline: 'Digital Health Infrastructure for African Healthcare',
   description:
-    'Access Providence Healthcare Systems (Access PHS) builds AccessEMR for hospitals and clinics and Access Lab for laboratories: one connected platform for healthcare across Africa, with Access Pharmacy in development.',
+    'Access PHS builds AccessEMR for hospitals and clinics and Access Lab for laboratories: one connected patient record for healthcare across Africa.',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://accessphs.com').replace(/\/$/, ''),
   email: 'sales@accessphs.com',
   phone: '+234 706 846 8368',
@@ -49,4 +49,12 @@ export function demoOptionFor(interest: string): string {
   if (s.includes('pharm')) return demoOptions[2]
   if (s.includes('emr') || s.includes('hospital') || s.includes('clinic')) return demoOptions[0]
   return ''
+}
+
+/** Shortens text for a meta description (Google shows about 155 characters), ending on a whole word. */
+export function metaText(text: string, max = 155): string {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\u2014-]+$/, '')}…`
 }

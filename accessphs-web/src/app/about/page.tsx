@@ -12,7 +12,7 @@ import { photos } from '@/content/photos'
 export const metadata: Metadata = {
   title: 'About Access Providence Healthcare Systems',
   description:
-    'Access Providence Healthcare Systems (Access PHS) is a Lagos-based health technology company building digital health infrastructure for African hospitals, clinics, labs and pharmacies. Meet the team and our values.',
+    'Access Providence Healthcare Systems (Access PHS) is a Lagos health technology company building software for African hospitals, clinics and labs.',
   alternates: { canonical: '/about' }
 }
 

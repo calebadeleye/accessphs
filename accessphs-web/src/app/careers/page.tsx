@@ -9,8 +9,8 @@ import { SectionDecor } from '@/components/decor/SectionDecor'
 import { photos } from '@/content/photos'
 
 export const metadata: Metadata = {
-  title: 'Careers at Access PHS',
-  description: 'Join Access Providence Healthcare Systems (Access PHS) and build clinical software used in real hospitals across Nigeria and Africa. See open roles in Lagos and Abuja.',
+  title: 'Careers: health tech jobs in Lagos and Abuja',
+  description: 'Join Access PHS and build clinical software used in real hospitals across Nigeria and Africa. See open roles in Lagos and Abuja.',
   alternates: { canonical: '/careers' }
 }
 

@@ -10,7 +10,7 @@ import { SectionDecor } from '@/components/decor/SectionDecor'
 export const metadata: Metadata = {
   title: 'Products: hospital, clinic and laboratory software',
   description:
-    'Access PHS products: AccessEMR electronic medical records for hospitals and clinics, and Access Lab laboratory software. Access Pharmacy is in development. Each runs on its own or together.',
+    'AccessEMR electronic medical records for hospitals and clinics, and Access Lab laboratory software. Each runs alone or together; Access Pharmacy is coming.',
   alternates: { canonical: '/products' }
 }
 

@@ -32,6 +32,7 @@ export type IconName =
 export type ProductDetail = {
   slug: string
   seoTitle: string
+  metaDescription?: string
   icon: IconName
   headline: [string, string] // [plain, accent word(s)]
   summary: string
@@ -45,7 +46,8 @@ export type ProductDetail = {
 export const productDetails: Record<string, ProductDetail> = {
   'accessemr-platform': {
     slug: 'accessemr-platform',
-    seoTitle: 'AccessEMR: Electronic Medical Records for African Hospitals',
+    seoTitle: 'AccessEMR: EMR Software for Hospitals and Clinics',
+    metaDescription: 'AccessEMR is electronic medical record software for African hospitals and clinics: registration, triage, notes, orders, admissions and billing on one record.',
     icon: 'stethoscope',
     headline: ['One record for every', 'patient visit.'],
     summary:
@@ -72,11 +74,12 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   'access-pharmacy': {
     slug: 'access-pharmacy',
-    seoTitle: 'Access Pharmacy: Pharmacy Management and Drug Inventory Software',
+    seoTitle: 'Access Pharmacy: Pharmacy Management Software',
+    metaDescription: 'Access Pharmacy, in development: pharmacy management software for hospital and community pharmacies, with dispensing, stock and expiry tracking. Get early access.',
     icon: 'pill',
     headline: ['Every dose,', 'in stock and safe.'],
     summary:
-      'Access Pharmacy is pharmacy management software for hospital and community pharmacies: prescriptions, dispensing, stock, batches and expiry in one workflow, connected to clinical orders and billing.',
+      'Access Pharmacy is pharmacy management software in development for hospital and community pharmacies: prescriptions, dispensing, stock, batches and expiry in one workflow, connected to clinical orders.',
     audience: ['Hospital pharmacies', 'Community and retail pharmacies', 'Multi-store pharmacy groups'],
     problem:
       'Stock-outs, expired batches and transcription errors cost money and put patients at risk. Access Pharmacy shows live stock as it is dispensed and checks each prescription before it reaches the counter.',
@@ -99,7 +102,8 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   'access-lab': {
     slug: 'access-lab',
-    seoTitle: 'Access Lab: Laboratory Information System for African Labs',
+    seoTitle: 'Access Lab: Laboratory Information System',
+    metaDescription: 'Access Lab is laboratory information software for African labs: test orders, sample tracking, result entry and delivery in one auditable workflow.',
     icon: 'flask',
     headline: ['From sample to result,', 'fully traced.'],
     summary:

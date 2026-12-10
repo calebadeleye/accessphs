@@ -3,7 +3,7 @@ import { site } from '@/lib/site'
 import { PageHero } from '@/components/sections/Blocks'
 
 export const metadata: Metadata = {
-  title: 'Privacy notice',
+  title: 'Privacy notice: how we handle your data',
   description: 'How Access Providence Healthcare Systems (Access PHS) collects, uses and protects personal data on this website, under the Nigeria Data Protection Act.',
   alternates: { canonical: '/privacy' }
 }

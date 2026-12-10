@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, MapPin } from 'lucide-react'
 import { getCareer, getCareers } from '@/lib/content'
-import { site } from '@/lib/site'
+import { metaText, site } from '@/lib/site'
 import { JobApplyForm } from '@/components/forms/SmallForms'
 import { JsonLd, breadcrumbLd } from '@/components/JsonLd'
 
@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: PageProps<'/careers/[slug]'>)
   const job = await getCareer(slug)
   if (!job) return {}
   return {
-    title: `${job.role} (${job.location})`,
-    description: job.description,
+    title: `${job.role}, ${job.location.replace(/\s*\(.*\)\s*$/, '')}`,
+    description: metaText(job.description),
     alternates: { canonical: `/careers/${slug}` }
   }
 }

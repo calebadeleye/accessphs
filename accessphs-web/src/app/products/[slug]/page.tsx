@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { getProduct, getProducts } from '@/lib/content'
 import { productDetails } from '@/content/products'
-import { site } from '@/lib/site'
+import { metaText, site } from '@/lib/site'
 import { CtaBanner, Faq, ProductCard } from '@/components/sections/Blocks'
 import { screenFor } from '@/components/mockups/Screens'
 import { ButtonLink } from '@/components/ui/Button'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/products/[slug]'>
   const d = productDetails[slug]
   return {
     title: d?.seoTitle ?? product.name,
-    description: d?.summary ?? product.description,
+    description: d?.metaDescription ?? metaText(d?.summary ?? product.description),
     alternates: { canonical: `/products/${slug}` }
   }
 }
@@ -52,7 +52,8 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
             url: `${site.url}/products/${slug}`,
             featureList: [...product.features, ...(d?.capabilities.map(c => c.title) ?? [])],
             publisher: { '@id': `${site.url}/#organization` },
-            offers: { '@type': 'Offer', description: product.price, url: `${site.url}/contact` }
+            // Only products people can get today carry an offer.
+            ...(product.status === 'live' ? { offers: { '@type': 'Offer', description: product.price, url: `${site.url}/contact` } } : {})
           },
           breadcrumbLd([
             { name: 'Home', path: '/' },

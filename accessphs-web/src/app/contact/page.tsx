@@ -11,7 +11,7 @@ import Image from 'next/image'
 
 export const metadata: Metadata = {
   title: 'Book a demo or contact Access PHS',
-  description: `Book a 30-minute demo of AccessEMR for hospitals and clinics or Access Lab for laboratories, or get early access to Access Pharmacy. Access PHS replies ${site.responseTime}. Call ${site.phone}.`,
+  description: `Book a 30-minute demo of AccessEMR for hospitals and clinics or Access Lab for laboratories. We reply ${site.responseTime}. Call ${site.phone}.`,
   alternates: { canonical: '/contact' }
 }
 

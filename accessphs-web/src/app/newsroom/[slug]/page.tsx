@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { getArticle, getNews } from '@/lib/content'
 import { longDate } from '@/lib/format'
-import { site } from '@/lib/site'
+import { metaText, site } from '@/lib/site'
 import { CtaBanner } from '@/components/sections/Blocks'
 import { JsonLd, breadcrumbLd } from '@/components/JsonLd'
 
@@ -17,10 +17,18 @@ export async function generateMetadata({ params }: PageProps<'/newsroom/[slug]'>
   const a = await getArticle(slug)
   if (!a) return {}
   return {
-    title: a.metaTitle ?? a.title,
-    description: a.metaDescription ?? a.body.slice(0, 160),
+    title: { absolute: `${a.metaTitle ?? a.title} | ${site.name}`.length <= 62 ? `${a.metaTitle ?? a.title} | ${site.name}` : (a.metaTitle ?? a.title) },
+    description: metaText(a.metaDescription ?? a.body),
     alternates: { canonical: `/newsroom/${slug}` },
-    openGraph: { type: 'article', publishedTime: a.published, authors: [a.author], ...(a.ogImage ? { images: [a.ogImage] } : {}) }
+    openGraph: {
+      type: 'article',
+      url: `/newsroom/${slug}`,
+      title: a.metaTitle ?? a.title,
+      publishedTime: a.published,
+      authors: [a.author],
+      // The article's own image, else its photo, else the site's share card.
+      images: [a.ogImage ?? a.photoUrl ?? '/opengraph-image']
+    }
   }
 }
 

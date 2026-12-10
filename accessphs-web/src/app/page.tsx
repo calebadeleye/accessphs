@@ -19,6 +19,7 @@ import { SectionDecor } from '@/components/decor/SectionDecor'
 export const metadata: Metadata = {
   title: { absolute: `${site.name} | ${site.tagline}` },
   description: site.description,
+  openGraph: { url: '/' },
   alternates: { canonical: '/' }
 }
 

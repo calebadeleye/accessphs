@@ -6,7 +6,7 @@ import { ResourceForm } from '@/components/forms/SmallForms'
 
 export const metadata: Metadata = {
   title: 'Resources: guides and case studies',
-  description: 'Free guides and case studies from Access PHS on choosing and deploying EMR, pharmacy and billing systems in African healthcare facilities.',
+  description: 'Free guides and case studies from Access PHS on choosing and deploying EMR and laboratory systems in African hospitals, clinics and labs.',
   alternates: { canonical: '/resources' }
 }
 
