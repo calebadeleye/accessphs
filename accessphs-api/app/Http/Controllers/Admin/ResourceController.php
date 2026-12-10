@@ -8,6 +8,7 @@ use App\Support\Audit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 /** Downloadable assets. Files are stored privately and only served via ResourceController@file. */
@@ -46,6 +47,12 @@ class ResourceController extends CrudController
         if (isset($data['file'])) {
             $data['file_path'] = $data['file']->store('resources', 'local');
             unset($data['file']);
+            // An uploaded file replaces any external link (the download serves the link first),
+            // and the file it replaces is removed.
+            $data['file_url'] = null;
+            if ($record?->file_path && $record->file_path !== $data['file_path']) {
+                Storage::disk('local')->delete($record->file_path);
+            }
         }
 
         return $data;

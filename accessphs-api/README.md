@@ -1,4 +1,4 @@
-# Access PHS API (stage 2)
+# Access PHS API
 
 The backend for the new accessphs.com website (`../accessphs-web`) and the admin back office. It replaces the old Laravel API at `accessapi.doktalive.com` and keeps the same `/marketing/*` contract, so the website works unchanged.
 
@@ -79,13 +79,14 @@ All endpoints need `Authorization: Bearer <token>`, obtained from `POST /api/adm
 | Role | Areas |
 |---|---|
 | admin | everything, including users and the audit log |
-| marketing | content (CMS, testimonials, uploads), leads, chat |
+| marketing | content (CMS, testimonials, uploads), leads, chat, email campaigns |
 | sales | leads, chat |
 | hr | careers, applications |
 | finance | clients, invoices, payments |
 
 The modules are:
 - **Auth:** login, logout, me, change password, forgot or reset password, and accepting an invite.
+- **Two-factor sign-in:** authenticator-app codes (RFC 6238) with 8 one-time recovery codes. Roles listed in `TWO_FACTOR_REQUIRED_ROLES` (default `admin,finance`) get `403 two_factor_setup_required` from everything except the auth endpoints until they turn it on. With 2FA on, login returns `{ twoFactor: true, challenge }` and `POST /auth/two-factor-challenge` exchanges the challenge plus a code (or recovery code) for a token. Admins can reset it for someone who lost their phone.
 - **Dashboard:** trimmed to each role's areas.
 - **CMS:** collections with reordering, products, categories, news (draft, publish and schedule), resources (private files and download log) and testimonial moderation (approve with light edits, or reject). Image uploads go to the public disk.
 - **Leads:** a pipeline that enforces its order (new → contacted → qualified → adopted, or closed), with owners and notes.
@@ -97,6 +98,13 @@ The modules are:
   - Amounts lock once an invoice is sent.
   - Staff can send reminders (at most once a day), mark payments made by bank transfer (part or full) and void invoices that have no payments.
   - Payments can be re-checked with Paystack.
+- **Email marketing:**
+  - Contacts record how each person consented. Unsubscribed and bounced contacts stay as a suppression list: imports and staff never re-subscribe them.
+  - CSV import (header row; `email` required), lists and tags. The website contact form has an optional opt-in box.
+  - Templates and campaigns are Markdown with merge tags such as `{{first_name|there}}`, wrapped in a branded layout with an unsubscribe footer.
+  - Audience: everyone, or any of the chosen lists or tags, optionally narrowed by source. Live count, preview, test send (max 5 addresses), send now or schedule, stop while sending, per-recipient report.
+  - Sending is queued and rate limited (`CAMPAIGN_SEND_PER_MINUTE`). Every email carries RFC 8058 one-click `List-Unsubscribe` headers, which Gmail and Yahoo require for bulk mail.
+  - Public: `GET/POST /api/marketing/unsubscribe/{token}`, `.../resubscribe`, and `.../one-click` (called by mail providers).
 - **Users:** invite by email (the link is valid for 72 hours), change role, suspend (immediately revokes tokens), reinstate, and send a password reset. There must always be at least one active admin.
 - **Audit log:** every back-office change, sign-in and failed sign-in.
 
@@ -118,12 +126,13 @@ The database stores every instant in UTC. Send ISO 8601 times with an offset, fo
    - run `php artisan schedule:run` every minute
 2. Set `PAYSTACK_SECRET_KEY`. In the Paystack dashboard, set the webhook URL to `https://<api-host>/api/webhooks/paystack`.
 3. Set `SITE_URL`, `ADMIN_URL`, `SITE_REVALIDATE_SECRET` (the same value on the website) and the `INBOX_*` addresses.
+   For campaigns also set `CAMPAIGN_FROM_ADDRESS`, `COMPANY_POSTAL_ADDRESS`, and SPF, DKIM and DMARC records for the sending domain; without them bulk mail lands in spam.
 4. Run `php artisan migrate --force`, then `php artisan db:seed --class=ContentSeeder --force` to import the current site content. The demo-invoice seeder does nothing in production.
 5. Run `php artisan accessphs:create-admin` and invite the rest of the team from the back office.
 6. Migrate the old system's data: leads, clients, invoices, payment history, applicants and articles. This needs the database dump from whoever runs `accessapi.doktalive.com` (see `../WEBSITE_OVERVIEW.md`).
 
-## Not in this stage
+## Not built yet
 
-- **The admin back-office user interface.** This is the API it will use.
-- **Email marketing** from the old system: campaigns, contact lists, CSV import, segments, sending addresses and templates. That needs a sending provider with domain verification and unsubscribe handling, so it's best done as its own stage.
-- **The old "reset PIN" second factor.** Use 2FA when the back-office UI is built.
+- **Bounce and complaint handling.** The `bounced` status exists, but nothing sets it automatically. Once a mail provider is chosen, add its webhook to mark bounces and spam complaints.
+- **Open and click tracking** for campaigns. Left out on purpose for privacy; it can be added with the provider's tracking.
+- **Data from the old system** (see Going live, step 6).
