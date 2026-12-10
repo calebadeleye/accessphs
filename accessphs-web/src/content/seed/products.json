@@ -11,7 +11,8 @@
     "description": "A unified electronic medical record platform built for African healthcare facilities.",
     "features": [
       "Longitudinal patient record",
-      "Clinical decision support"
+      "Clinical decision support",
+      "Insurance claim generation"
     ],
     "logoUrl": null,
     "bannerUrl": null,
