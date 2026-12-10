@@ -1,0 +1,34 @@
+[
+  {
+    "id": "clinical-implementation-specialist",
+    "role": "Clinical Implementation Specialist",
+    "department": "Operations",
+    "location": "Abuja, Nigeria (On-site)",
+    "type": "Full-time",
+    "apps": 4,
+    "maxApplications": null,
+    "status": "OPEN",
+    "description": "Lead facility onboardings end to end — clinical workflow design, staff training, and go-live support for hospitals and clinics adopting AccessEMR.",
+    "requirements": [
+      "Hospital rollouts",
+      "Clinical workflow design",
+      "Project management"
+    ]
+  },
+  {
+    "id": "senior-flutter-engineer",
+    "role": "Senior Flutter Engineer",
+    "department": "Engineering",
+    "location": "Lagos, Nigeria (Hybrid)",
+    "type": "Full-time",
+    "apps": 6,
+    "maxApplications": null,
+    "status": "OPEN",
+    "description": "Build and ship mobile clinical workflows for the Access PHS platform across facilities with unreliable connectivity.",
+    "requirements": [
+      "Flutter",
+      "Offline-first mobile apps",
+      "REST/GraphQL integration"
+    ]
+  }
+]

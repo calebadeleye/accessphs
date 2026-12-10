@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "chip": "EM",
+    "title": "AccessEMR Platform",
+    "description": "Unified EMR system built for hospitals, clinics, labs, pharmacies, radiology centers and nursing homes.",
+    "status": "live"
+  },
+  {
+    "id": "2",
+    "chip": "PH",
+    "title": "Access Pharmacy",
+    "description": "Inventory, dispensing, and patient safety in one workflow, tightly coupled to clinical orders and billing.",
+    "status": "live"
+  },
+  {
+    "id": "3",
+    "chip": "BI",
+    "title": "Access Billing",
+    "description": "Every clinical event, priced and posted in real time — a billing engine that turns activity into clean, payable claims.",
+    "status": "live"
+  },
+  {
+    "id": "4",
+    "chip": "TH",
+    "title": "Access Telemedicine",
+    "description": "Connect clinicians and patients via HD video streams, remote diagnostics, and synchronized EMR prescriptions.",
+    "status": "live"
+  }
+]

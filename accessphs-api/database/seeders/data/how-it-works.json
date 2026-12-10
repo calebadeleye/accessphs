@@ -1,0 +1,27 @@
+[
+  {
+    "id": "1",
+    "title": "Registration",
+    "description": "Patient is registered in under two minutes with national-ID validation. Demographic, contact, and insurance details are captured once and propagate to every downstream module."
+  },
+  {
+    "id": "2",
+    "title": "Triage & Vitals",
+    "description": "Vitals are captured at the nursing station and visible to the clinician in real time. Early-warning scores calculate automatically and flag deteriorating patients before they reach the doctor."
+  },
+  {
+    "id": "3",
+    "title": "Consultation",
+    "description": "The clinician works from a structured, specialty-aware chart. History, examination, diagnoses, and orders are entered once and reused by pharmacy, lab, and billing."
+  },
+  {
+    "id": "4",
+    "title": "Lab & Pharmacy",
+    "description": "Orders flow directly to lab and pharmacy with turnaround-time tracking. Results return to the chart automatically; dispensed medications post to the patient ledger in real time."
+  },
+  {
+    "id": "5",
+    "title": "Discharge & Billing",
+    "description": "The visit closes with a reconciled bill and an SMS receipt. Insurance claims are generated automatically; the patient leaves with a clear, itemized statement."
+  }
+]

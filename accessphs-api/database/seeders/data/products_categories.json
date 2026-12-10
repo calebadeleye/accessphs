@@ -1,0 +1,26 @@
+[
+  {
+    "id": "clinical",
+    "dbId": 1,
+    "name": "Clinical",
+    "slug": "clinical",
+    "productCount": 3,
+    "updated": "2026-08-27T09:41:00+00:00"
+  },
+  {
+    "id": "operational",
+    "dbId": 2,
+    "name": "Operational",
+    "slug": "operational",
+    "productCount": 1,
+    "updated": "2026-08-27T09:41:00+00:00"
+  },
+  {
+    "id": "financial",
+    "dbId": 3,
+    "name": "Financial",
+    "slug": "financial",
+    "productCount": 1,
+    "updated": "2026-08-27T09:41:00+00:00"
+  }
+]

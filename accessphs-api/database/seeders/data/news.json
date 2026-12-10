@@ -1,0 +1,78 @@
+[
+  {
+    "id": "south-west-nigeria-pilot-coverage",
+    "title": "AccessEMR Platform pilot reaches full coverage across South West Nigeria",
+    "slug": "south-west-nigeria-pilot-coverage",
+    "category": "Rollout",
+    "author": "Communications",
+    "published": "2026-08-11",
+    "status": "PUBLISHED",
+    "body": "The first AccessEMR Platform pilot deployments in South West Nigeria reached full operational coverage this month — the foundation the 2024 Foundation & Pilot milestone was built on.",
+    "tags": [
+      "Rollout",
+      "AccessEMR"
+    ],
+    "photoUrl": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "ogImage": null,
+    "createdAt": "2026-08-27T09:41:00+00:00"
+  },
+  {
+    "id": "offline-first-in-practice",
+    "title": "What offline-first really means in a Nigerian hospital",
+    "slug": "offline-first-in-practice",
+    "category": "Engineering",
+    "author": "Engr. Ejiro Akporobaro",
+    "published": "2026-08-04",
+    "status": "PUBLISHED",
+    "body": "Connectivity drops are routine, not exceptional. Here's how AccessEMR Platform keeps a clinic running through them.",
+    "tags": [
+      "Engineering",
+      "Offline-first"
+    ],
+    "photoUrl": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "ogImage": null,
+    "createdAt": "2026-08-27T09:41:00+00:00"
+  },
+  {
+    "id": "pharmacy-billing-integration",
+    "title": "Access Pharmacy and Access Billing now ship fully integrated",
+    "slug": "pharmacy-billing-integration",
+    "category": "Product",
+    "author": "Product team",
+    "published": "2026-07-28",
+    "status": "PUBLISHED",
+    "body": "Our 2025 Product Integration milestone is live: Access Pharmacy and Access Billing now share one patient ledger, achieving 99.8% record accuracy across pilot facilities.",
+    "tags": [
+      "Product",
+      "Integration"
+    ],
+    "photoUrl": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "ogImage": null,
+    "createdAt": "2026-08-27T09:41:01+00:00"
+  },
+  {
+    "id": "access-telemedicine-launch",
+    "title": "Access Telemedicine is live: HD consultations synced to the patient record",
+    "slug": "access-telemedicine-launch",
+    "category": "Product",
+    "author": "Product team",
+    "published": "2026-07-19",
+    "status": "PUBLISHED",
+    "body": "Clinicians can now run HD video consultations that write diagnostic data directly into the same longitudinal patient record used at the bedside.",
+    "tags": [
+      "Product",
+      "Telemedicine"
+    ],
+    "photoUrl": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "ogImage": null,
+    "createdAt": "2026-08-27T09:41:01+00:00"
+  }
+]

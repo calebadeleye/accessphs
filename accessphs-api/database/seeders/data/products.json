@@ -1,0 +1,107 @@
+[
+  {
+    "id": "accessemr-platform",
+    "chip": "EM",
+    "name": "AccessEMR Platform",
+    "category": "Clinical",
+    "categorySlug": "clinical",
+    "deployment": "Cloud & on-premise",
+    "price": "Contact sales",
+    "status": "live",
+    "description": "A unified electronic medical record platform built for African healthcare facilities.",
+    "features": [
+      "Longitudinal patient record",
+      "Clinical decision support",
+      "Insurance claim generation"
+    ],
+    "logoUrl": null,
+    "bannerUrl": null,
+    "screenshots": [],
+    "videoUrl": null
+  },
+  {
+    "id": "access-pharmacy",
+    "chip": "PH",
+    "name": "Access Pharmacy",
+    "category": "Operational",
+    "categorySlug": "operational",
+    "deployment": "Cloud",
+    "price": "Contact sales",
+    "status": "live",
+    "description": "A pharmacy management module tightly coupled to clinical orders, stock, and billing.",
+    "features": [
+      "Stock-level alerts",
+      "Batch tracking",
+      "Expiry management"
+    ],
+    "logoUrl": null,
+    "bannerUrl": null,
+    "screenshots": [],
+    "videoUrl": null
+  },
+  {
+    "id": "access-billing",
+    "chip": "BI",
+    "name": "Access Billing",
+    "category": "Financial",
+    "categorySlug": "financial",
+    "deployment": "Cloud",
+    "price": "Contact sales",
+    "status": "live",
+    "description": "A billing engine that turns clinical activity into clean, payable claims.",
+    "features": [
+      "Automatic tariff mapping",
+      "Insurance claim validation",
+      "Reconciliation reporting"
+    ],
+    "logoUrl": null,
+    "bannerUrl": null,
+    "screenshots": [],
+    "videoUrl": null
+  },
+  {
+    "id": "access-telemedicine",
+    "chip": "TH",
+    "name": "Access Telemedicine",
+    "category": "Clinical",
+    "categorySlug": "clinical",
+    "deployment": "Cloud",
+    "price": "Contact sales",
+    "status": "live",
+    "description": "Connect clinicians and patients via HD video streams, remote diagnostics, and synchronized EMR prescriptions.",
+    "features": [
+      "HD video consultations",
+      "Remote diagnostics",
+      "Synchronized EMR prescriptions"
+    ],
+    "logoUrl": "/uploads/products/88ea386a-154e-46d0-8481-2a265ecf42f2.png",
+    "bannerUrl": null,
+    "screenshots": [
+      "/uploads/products/3c891aeb-95f3-485e-a0bc-2cb05fffa0fc.jpeg",
+      "/uploads/products/3d433972-2f82-4b11-8151-82d558805fcd.jpeg",
+      "/uploads/products/912a12a0-0ebf-4621-9084-ace57f460ba5.jpeg",
+      "/uploads/products/b8b7730e-30b3-429a-8b3a-006b11d262e2.jpeg"
+    ],
+    "videoUrl": "https://app.hellodokta.com"
+  },
+  {
+    "id": "access-lab",
+    "chip": "LB",
+    "name": "Access Lab",
+    "category": "Clinical",
+    "categorySlug": "clinical",
+    "deployment": "Cloud",
+    "price": "Contact sales",
+    "status": "beta",
+    "description": "AccessLab turns test ordering, sample tracking, and result delivery into a single auditable workflow.",
+    "features": [
+      "Barcode chain of custody",
+      "Reference range validation",
+      "Critical value alerts"
+    ],
+    "logoUrl": null,
+    "bannerUrl": null,
+    "screenshots": [],
+    "videoUrl": null
+  }
+]

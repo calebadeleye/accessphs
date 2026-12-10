@@ -1,0 +1,8 @@
+# Reference clones of other repositories (read-only research for stage 0)
+/access-emr/
+/accessemr-reference/
+# Backup of the website's original create-next-app history
+/.backup-accessphs-web-git/
+# Local editor / agent settings
+/.claude/settings.local.json
+.DS_Store

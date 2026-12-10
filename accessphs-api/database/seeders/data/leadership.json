@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1",
+    "name": "Adebukola M. Ogundoyin, MD, MPH, ABFM",
+    "role": "Chief Executive Officer",
+    "bio": "Leads the executive board setting Access PHS's continental mandate: universal health coverage through secure digital infrastructure.",
+    "photoUrl": null
+  },
+  {
+    "id": "2",
+    "name": "Engr. Ejiro Akporobaro",
+    "role": "Chief Technology Officer",
+    "bio": "Directs the engineering organization building the AccessEMR platform and its clinical, operational, and financial pillars.",
+    "photoUrl": null
+  },
+  {
+    "id": "3",
+    "name": "Khalid Nawab, MD, MPS(AI)",
+    "role": "Medical Director & Tech Director of IT & AI",
+    "bio": "Bridges clinical practice and platform architecture, ensuring HL7-FHIR native schemas and embedded clinical decision support serve real point-of-care needs.",
+    "photoUrl": null
+  },
+  {
+    "id": "4",
+    "name": "Engr. Abdullah Olanrewaju Aremu",
+    "role": "Head of Product Management & Quality Assurance",
+    "bio": "Owns product direction and quality assurance across the Access PHS suite.",
+    "photoUrl": null
+  },
+  {
+    "id": "5",
+    "name": "Omolola Lois Ogunjemiyo",
+    "role": "Head of Marketing & Customer Success",
+    "bio": "Leads marketing and customer success, ensuring facilities get lasting value from the platform after go-live.",
+    "photoUrl": null
+  },
+  {
+    "id": "6",
+    "name": "Engr. Abdulazeez Temitope Yisau",
+    "role": "Lead Software Development Engineer",
+    "bio": "Leads software development for the Access PHS platform.",
+    "photoUrl": null
+  },
+  {
+    "id": "7",
+    "name": "Engr. Abdul Qudus Olanrewaju",
+    "role": "Lead Software Development Engineer",
+    "bio": "Leads software development for the Access PHS platform.",
+    "photoUrl": null
+  },
+  {
+    "id": "8",
+    "name": "Ore Olaitan Mercy",
+    "role": "Sales & Marketing",
+    "bio": "Drives sales and marketing efforts across facility and enterprise accounts.",
+    "photoUrl": null
+  },
+  {
+    "id": "9",
+    "name": "Okedina Hafsat Boluwatife",
+    "role": "Sales & Marketing",
+    "bio": "Drives sales and marketing efforts across facility and enterprise accounts.",
+    "photoUrl": null
+  }
+]

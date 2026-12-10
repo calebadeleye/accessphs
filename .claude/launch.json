@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "accessphs-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "accessphs-web",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "accessphs-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "accessphs-admin",
+        "run",
+        "dev"
+      ],
+      "port": 3200
+    },
+    {
+      "name": "accessphs-api",
+      "runtimeExecutable": "php",
+      "runtimeArgs": [
+        "accessphs-api/artisan",
+        "serve",
+        "--port=8000"
+      ],
+      "port": 8000
+    }
+  ]
+}

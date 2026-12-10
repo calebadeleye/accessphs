@@ -1,0 +1,22 @@
+[
+  {
+    "id": "emr-buyer-guide-fqhc",
+    "title": "EMR Buyer Guide for FQHCs",
+    "type": "PDF Guide",
+    "access": "GATED",
+    "downloads": 9,
+    "updated": "2026-08-27T09:41:02+00:00",
+    "summary": "A comprehensive checklist for selecting and deploying electronic medical records in community health centers.",
+    "fileUrl": null
+  },
+  {
+    "id": "pharmacy-waste-case-study",
+    "title": "Case Study: Eliminating Pharmacy Waste",
+    "type": "PDF Guide",
+    "access": "GATED",
+    "downloads": 9,
+    "updated": "2026-08-27T09:41:02+00:00",
+    "summary": "How one medical group reduced prescription fulfillment mismatch by 99% using integrated EMR queues.",
+    "fileUrl": null
+  }
+]

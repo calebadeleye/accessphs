@@ -1,0 +1,32 @@
+[
+  {
+    "id": "4",
+    "name": "Chidi Okafor",
+    "organisation": null,
+    "role": null,
+    "audience": "PATIENT",
+    "facilityType": null,
+    "quote": "Booking a follow-up and paying my invoice online took minutes — no more queuing at the records desk.",
+    "submittedAt": "2026-08-05T16:45:00+00:00"
+  },
+  {
+    "id": "2",
+    "name": "Tunde Bakare",
+    "organisation": "Bakare Diagnostics Lab",
+    "role": "Lab Manager",
+    "audience": "HEALTHCARE",
+    "facilityType": "LAB",
+    "quote": "Chain-of-custody tracking on Access Lab cut our reporting turnaround dramatically, even through connectivity drops.",
+    "submittedAt": "2026-07-18T14:30:00+00:00"
+  },
+  {
+    "id": "1",
+    "name": "Dr. Adaeze Nwosu",
+    "organisation": "Grace Specialist Hospital",
+    "role": "Medical Director",
+    "audience": "HEALTHCARE",
+    "facilityType": "HOSPITAL",
+    "quote": "AccessEMR let us move 240 beds onto one longitudinal record without adding headcount at the nurse station.",
+    "submittedAt": "2026-07-02T09:00:00+00:00"
+  }
+]
