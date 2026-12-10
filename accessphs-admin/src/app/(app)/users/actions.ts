@@ -23,3 +23,7 @@ export async function reinstateUser(id: number, _prev: FormState) {
 export async function resetUserPassword(id: number, _prev: FormState) {
   return run(() => api(`/users/${id}/actions/reset-password`, { method: 'POST' }), { success: 'Email sent.' })
 }
+
+export async function resetUserTwoFactor(id: number, _prev: FormState) {
+  return run(() => api(`/users/${id}/actions/reset-two-factor`, { method: 'POST' }), { success: 'Two-factor reset. They have been signed out.' })
+}

@@ -26,6 +26,9 @@ class AuthController extends Controller
             'status' => $user->status,
             'areas' => $user->areas(),
             'lastLoginAt' => $user->last_login_at?->toIso8601String(),
+            'twoFactorEnabled' => $user->hasTwoFactor(),
+            'twoFactorRequired' => $user->requiresTwoFactor(),
+            'twoFactorSetupRequired' => $user->mustSetUpTwoFactor(),
         ];
     }
 
@@ -40,10 +43,21 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['email' => 'These credentials do not match an active account.']);
         }
 
+        if ($user->hasTwoFactor()) {
+            // Password is right; a code from the authenticator app (or a recovery code) is still needed.
+            return response()->json(['data' => ['twoFactor' => true, 'challenge' => TwoFactorController::challengeFor($user)]]);
+        }
+
+        return self::issueToken($user, $data['device'] ?? null);
+    }
+
+    /** Final step of signing in, with or without a two-factor check. */
+    public static function issueToken(User $user, ?string $device, array $context = []): JsonResponse
+    {
         $user->forceFill(['last_login_at' => now()])->save();
-        $token = $user->createToken($data['device'] ?? 'back-office')->plainTextToken;
+        $token = $user->createToken($device ?? 'back-office')->plainTextToken;
         auth()->setUser($user);
-        Audit::log('auth.login', $user);
+        Audit::log('auth.login', $user, $context);
 
         return response()->json(['data' => ['token' => $token, 'user' => self::profile($user)]]);
     }

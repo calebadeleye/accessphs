@@ -1,4 +1,4 @@
-export type Area = 'content' | 'leads' | 'conversations' | 'hiring' | 'billing' | 'users' | 'audit'
+export type Area = 'content' | 'leads' | 'conversations' | 'campaigns' | 'hiring' | 'billing' | 'users' | 'audit'
 
 export type Me = {
   id: number
@@ -9,6 +9,11 @@ export type Me = {
   status: 'invited' | 'active' | 'suspended'
   areas: string[]
   lastLoginAt: string | null
+  twoFactorEnabled: boolean
+  /** The role requires two-factor (it can't be turned off). */
+  twoFactorRequired: boolean
+  /** The role requires two-factor and it isn't on yet: only /security works until it is. */
+  twoFactorSetupRequired: boolean
 }
 
 export type Paged<T> = { data: T[]; meta: { page: number; perPage: number; total: number; lastPage: number } }

@@ -116,6 +116,18 @@ class UserController extends Controller
         return response()->json(['data' => ['sent' => true]], 202);
     }
 
+    /** For a lost phone: clears two-factor so the person can sign in with their password and set it up again. */
+    public function resetTwoFactor(Request $request, User $user): JsonResponse
+    {
+        abort_if($user->is($request->user()), 422, 'Use your own profile to change your two-factor sign-in.');
+        abort_unless($user->hasTwoFactor(), 422, 'Two-factor sign-in is not on for this person.');
+        TwoFactorController::clear($user);
+        $user->tokens()->delete();
+        Audit::log('User.two_factor_reset', $user);
+
+        return response()->json(['data' => AuthController::profile($user)]);
+    }
+
     private function sendInvite(User $user): void
     {
         $token = Password::broker('invites')->createToken($user);

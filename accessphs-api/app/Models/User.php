@@ -18,7 +18,7 @@ class User extends Authenticatable
 
     protected $fillable = ['name', 'email', 'password', 'role', 'status', 'phone', 'invited_at', 'last_login_at'];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
 
     protected function casts(): array
     {
@@ -27,7 +27,28 @@ class User extends Authenticatable
             'invited_at' => 'datetime',
             'last_login_at' => 'datetime',
             'password' => 'hashed',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && $this->two_factor_secret !== null;
+    }
+
+    /** Whether this account must turn on two-factor before using the back office (config/access.php). */
+    public function requiresTwoFactor(): bool
+    {
+        $required = config('access.two_factor_required', []);
+
+        return in_array('*', $required, true) || in_array($this->role, $required, true);
+    }
+
+    public function mustSetUpTwoFactor(): bool
+    {
+        return $this->requiresTwoFactor() && ! $this->hasTwoFactor();
     }
 
     public function isActive(): bool

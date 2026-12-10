@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureActiveUser;
 use App\Http\Middleware\EnsureArea;
+use App\Http\Middleware\EnsureTwoFactor;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'active' => EnsureActiveUser::class,
             'area' => EnsureArea::class,
+            'two-factor' => EnsureTwoFactor::class,
         ]);
         // Behind Cloudflare / a load balancer: trust the proxy so rate limits see the real client IP.
         $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*'));

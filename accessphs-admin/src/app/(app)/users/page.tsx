@@ -7,7 +7,7 @@ import { Badge, Empty, NoAccess, PageHeader, Section, StatusBadge } from '@/comp
 import { ActionButton } from '@/components/ui/Action'
 import { Pagination, Toolbar } from '@/components/ui/Toolbar'
 import type { Paged, Role, StaffUser } from '@/lib/types'
-import { changeRole, inviteUser, reinstateUser, resetUserPassword, suspendUser } from './actions'
+import { changeRole, inviteUser, reinstateUser, resetUserPassword, resetUserTwoFactor, suspendUser } from './actions'
 
 export const metadata: Metadata = { title: 'Team' }
 
@@ -88,6 +88,7 @@ export default async function UsersPage({ searchParams }: PageProps<'/users'>) {
                   <th>Person</th>
                   <th>Role</th>
                   <th>Status</th>
+                  <th>Two-factor</th>
                   <th>Last sign-in</th>
                   <th />
                 </tr>
@@ -105,6 +106,7 @@ export default async function UsersPage({ searchParams }: PageProps<'/users'>) {
                       <td>
                         <StatusBadge status={u.status} />
                       </td>
+                      <td>{u.twoFactorEnabled ? <Badge tone="ok">On</Badge> : u.twoFactorRequired ? <Badge tone="warn">Required</Badge> : <Badge>Off</Badge>}</td>
                       <td className="whitespace-nowrap text-muted">{u.lastLoginAt ? ago(u.lastLoginAt) : 'Never'}</td>
                       <td>
                         {self ? null : (
@@ -131,6 +133,15 @@ export default async function UsersPage({ searchParams }: PageProps<'/users'>) {
                             >
                               {u.status === 'invited' ? 'Resend invite' : 'Reset password'}
                             </ActionButton>
+                            {u.twoFactorEnabled ? (
+                              <ActionButton
+                                action={resetUserTwoFactor.bind(null, u.id)}
+                                confirm={{ title: `Reset ${u.name}’s two-factor?`, body: 'Use this when they have lost their phone. They are signed out and set it up again at their next sign-in. Check it is really them first.' }}
+                                confirmLabel="Reset two-factor"
+                              >
+                                Reset 2FA
+                              </ActionButton>
+                            ) : null}
                             {u.status === 'suspended' ? (
                               <ActionButton action={reinstateUser.bind(null, u.id)}>Reinstate</ActionButton>
                             ) : (

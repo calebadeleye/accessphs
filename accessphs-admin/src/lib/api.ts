@@ -13,7 +13,8 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
-    public errors?: Record<string, string[]>
+    public errors?: Record<string, string[]>,
+    public code?: string
   ) {
     super(message)
   }
@@ -63,7 +64,11 @@ export async function api<T = unknown>(path: string, init: Init = {}): Promise<T
   }
   if (res.status === 204) return undefined as T
   const json = res.headers.get('content-type')?.includes('json') ? await res.json() : undefined
-  if (!res.ok) throw new ApiError(res.status, json?.message || res.statusText, json?.errors)
+  if (res.status === 403 && json?.code === 'two_factor_setup_required') {
+    // The role requires two-factor sign-in and it isn't on yet.
+    redirect('/security?required=1')
+  }
+  if (!res.ok) throw new ApiError(res.status, json?.message || res.statusText, json?.errors, json?.code)
   return json as T
 }
 

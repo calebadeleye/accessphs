@@ -31,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()),
             Limit::perMinute(20)->by($r->ip()),
         ]);
+        // The challenge carries no email; each challenge also allows only 5 wrong codes (TwoFactorController).
+        RateLimiter::for('two-factor', fn (Request $r) => Limit::perMinute(10)->by($r->ip()));
         RateLimiter::for('admin', fn (Request $r) => Limit::perMinute(240)->by($r->user()?->id ?: $r->ip()));
     }
 }

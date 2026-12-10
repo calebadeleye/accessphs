@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ShieldCheck } from 'lucide-react'
 import { getMe } from '@/lib/session'
 import { dateTime, titleCase } from '@/lib/format'
 import { Details, PageHeader, Section } from '@/components/ui/Page'
@@ -11,7 +13,14 @@ export default async function ProfilePage() {
   const me = await getMe()
   return (
     <>
-      <PageHeader title="Your profile" />
+      <PageHeader
+        title="Your profile"
+        actions={
+          <Link className="btn btn-secondary" href="/security">
+            <ShieldCheck className="size-4" aria-hidden /> {me.twoFactorEnabled ? 'Two-factor: on' : 'Set up two-factor sign-in'}
+          </Link>
+        }
+      />
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="grid content-start gap-6">
           <Section title="Account">
@@ -20,7 +29,8 @@ export default async function ProfilePage() {
                 ['Email', me.email],
                 ['Role', titleCase(me.role)],
                 ['Access', me.areas.includes('*') ? 'Everything' : me.areas.map(titleCase).join(', ')],
-                ['Last sign-in', me.lastLoginAt ? dateTime(me.lastLoginAt) : '—']
+                ['Last sign-in', me.lastLoginAt ? dateTime(me.lastLoginAt) : '—'],
+                ['Two-factor sign-in', me.twoFactorEnabled ? 'On' : me.twoFactorRequired ? 'Required, not set up' : 'Off']
               ]}
             />
           </Section>

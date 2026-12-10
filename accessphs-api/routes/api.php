@@ -61,12 +61,21 @@ Route::prefix('admin')->group(function () {
         Route::post('auth/reset-password', [Admin\AuthController::class, 'resetPassword']);
         Route::post('auth/accept-invite', [Admin\AuthController::class, 'resetPassword']);
     });
+    Route::post('auth/two-factor-challenge', [Admin\TwoFactorController::class, 'challenge'])->middleware('throttle:two-factor');
 
     Route::middleware(['auth:sanctum', 'active', 'throttle:admin'])->group(function () {
         Route::post('auth/logout', [Admin\AuthController::class, 'logout']);
         Route::get('auth/me', [Admin\AuthController::class, 'me']);
         Route::put('auth/me', [Admin\AuthController::class, 'updateMe']);
         Route::post('auth/change-password', [Admin\AuthController::class, 'changePassword']);
+        Route::post('auth/two-factor', [Admin\TwoFactorController::class, 'start']);
+        Route::post('auth/two-factor/confirm', [Admin\TwoFactorController::class, 'confirm']);
+        Route::post('auth/two-factor/recovery-codes', [Admin\TwoFactorController::class, 'regenerateRecoveryCodes']);
+        Route::delete('auth/two-factor', [Admin\TwoFactorController::class, 'disable']);
+    });
+
+    // Everything else also requires two-factor to be set up when the user's role demands it.
+    Route::middleware(['auth:sanctum', 'active', 'two-factor', 'throttle:admin'])->group(function () {
         Route::get('dashboard', Admin\DashboardController::class);
         Route::get('roles', [Admin\UserController::class, 'roleList']);
 
@@ -143,6 +152,7 @@ Route::prefix('admin')->group(function () {
             Route::post('users/{user}/actions/suspend', [Admin\UserController::class, 'suspend']);
             Route::post('users/{user}/actions/reinstate', [Admin\UserController::class, 'reinstate']);
             Route::post('users/{user}/actions/reset-password', [Admin\UserController::class, 'resetPassword']);
+            Route::post('users/{user}/actions/reset-two-factor', [Admin\UserController::class, 'resetTwoFactor']);
         });
 
         Route::get('audit-logs', [Admin\AuditLogController::class, 'index'])->middleware('area:audit');
