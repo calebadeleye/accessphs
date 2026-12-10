@@ -19,7 +19,7 @@ Search engines are told not to index it (`X-Robots-Tag: noindex`).
 - Database: MySQL `c4test`
 - Processes: pm2 runs the two Next.js apps, the queue worker and the scheduler. A `@reboot pm2 resurrect` crontab entry restarts them after a reboot.
 - Secrets live only on the server: `accessphs-api/.env`, `accessphs-web/.env.production.local` and `accessphs-admin/.env.production.local` (all mode 600). `SITE_REVALIDATE_SECRET` must be the same in the API and the website.
-- Email is `MAIL_MAILER=log` (written to `accessphs-api/storage/logs/laravel.log`, not sent). Set SMTP details in the API `.env` to send real email.
+- Email goes through the server's own Postfix (`MAIL_HOST=127.0.0.1`, port 25, no login: local programs may relay). It is sent from `noreply@naitalk.com`, which this server is allowed to send for (SPF and DKIM). An accessphs.com sender would fail those checks until accessphs.com's DNS authorises this server.
 - The WordPress site that was here was backed up on 2026-12-10 to `private/backup-wordpress/` (database dump and web files) before it was removed.
 
 ## Redeploy
