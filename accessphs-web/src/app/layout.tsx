@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  appleWebApp: { capable: true, title: site.name, statusBarStyle: 'black-translucent' },
+  appleWebApp: { capable: true, title: site.name, statusBarStyle: 'default' },
   formatDetection: { telephone: false },
   alternates: { canonical: '/' },
   openGraph: {
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
   }
 }
 
-// Navy browser chrome and status bar (theme colour), and full-bleed under phone notches so the
+// Gold (Innovation Gold) browser chrome and status bar, so the phone's own icons stay readable, and full-bleed under phone notches so the
 // bottom tab bar can sit inside the safe area like a native app.
 export const viewport: Viewport = {
-  themeColor: '#0d1e66',
+  themeColor: '#eacd12',
   colorScheme: 'light',
   viewportFit: 'cover'
 }

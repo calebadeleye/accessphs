@@ -449,6 +449,10 @@
   .on-dark :is(h1, h2, h3) {
     color: #fff;
   }
+  /* Headings on any navy surface (CTA banner, chat header) are white, never the default dark blue. */
+  :where(.bg-navy, .bg-navy-deep) :is(h1, h2, h3, h4) {
+    color: #fff;
+  }
   .on-dark .eyebrow {
     color: rgb(255 255 255 / 0.75);
   }
